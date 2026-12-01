@@ -63,7 +63,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feather, .eyes { animation: none; }
+  .feather, .eyes, .letter, .black-bar { animation: none; }
 }
 
 .wordmark {
@@ -78,6 +78,26 @@ body {
   letter-spacing: calc(20 * var(--u));
   color: var(--ink);
   white-space: nowrap;
+  perspective: calc(600 * var(--u));
+}
+
+/* Entrance: each letter unfolds from its top edge, like paper opening. */
+.letter {
+  display: inline-block;
+  transform-origin: 50% 0%;
+  backface-visibility: hidden;
+  animation: letter-unfold 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--d, 0s) both;
+}
+
+@keyframes letter-unfold {
+  from { transform: rotateX(-92deg); opacity: 0; }
+  35% { opacity: 1; }
+  to { transform: rotateX(0deg); opacity: 1; }
+}
+
+@keyframes bar-slide {
+  from { transform: translateX(calc(60 * var(--u))); }
+  to { transform: translateX(0); }
 }
 
 .black-bar {
@@ -87,6 +107,7 @@ body {
   width: calc(198 * var(--u));
   height: calc(12 * var(--u));
   background: var(--ink);
+  animation: bar-slide 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
 }
 
 .eyes {
@@ -96,7 +117,7 @@ body {
   left: calc(-32 * var(--u));
   bottom: calc(214 * var(--u));
   transform-origin: 50% 50%;
-  animation: eyes-blink 5s ease-in-out infinite;
+  animation: eyes-blink 5s ease-in-out -0.6s infinite;
 }
 
 @keyframes eyes-blink {
@@ -163,7 +184,7 @@ body {
 <main class="splash">
   <img class="feather" src="assets/splash/feather.svg" alt="" width="126" height="69">
 
-  <h1 class="wordmark" aria-label="Aurifold">AURI<br>FOLD</h1>
+  <h1 class="wordmark" aria-label="Aurifold"><span aria-hidden="true"><span class="letter" style="--d:0.15s">A</span><span class="letter" style="--d:0.22s">U</span><span class="letter" style="--d:0.29s">R</span><span class="letter" style="--d:0.36s">I</span><br><span class="letter" style="--d:0.80s">F</span><span class="letter" style="--d:0.87s">O</span><span class="letter" style="--d:0.94s">L</span><span class="letter" style="--d:1.01s">D</span></span></h1>
 
   <div class="black-bar" aria-hidden="true"></div>
 
