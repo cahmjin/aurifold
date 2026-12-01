@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=Roboto:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f9f7ef;
+  --ink: #000;
+  --status-text: #1d1b20;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash {
+  position: relative;
+  width: 412px;
+  height: 917px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.splash img {
+  display: block;
+}
+
+.status-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 10px 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.status-time {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.16px;
+  color: var(--status-text);
+}
+
+.status-icons {
+  position: relative;
+  width: 46px;
+  height: 17px;
+}
+
+.status-icons img {
+  position: absolute;
+}
+
+.icon-wifi { width: 17px; height: 17px; left: 0; top: 0; }
+.icon-signal { width: 17px; height: 17px; left: 16px; top: 0; }
+.icon-battery { width: 8px; height: 15px; left: 38px; top: 1px; }
+
+.feather {
+  position: absolute;
+  width: 126px;
+  height: 69px;
+  left: 143px;
+  top: 220px;
+  transform-origin: 50% 0%;
+  animation: feather-sway 4.2s ease-in-out infinite;
+}
+
+@keyframes feather-sway {
+  0%, 100% { transform: skewX(0deg); }
+  18% { transform: skewX(7deg); }
+  34% { transform: skewX(3deg); }
+  52% { transform: skewX(9deg); }
+  70% { transform: skewX(2deg); }
+  84% { transform: skewX(-2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feather, .eyes { animation: none; }
+}
+
+.wordmark {
+  position: absolute;
+  margin: 0;
+  left: 59px;
+  top: 339px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: 20px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.black-bar {
+  position: absolute;
+  left: 364px;
+  top: 373px;
+  width: 198px;
+  height: 12px;
+  background: var(--ink);
+}
+
+.eyes {
+  position: absolute;
+  width: 476px;
+  height: 64px;
+  left: -32px;
+  top: 639px;
+  transform-origin: 50% 50%;
+  animation: eyes-blink 5s ease-in-out infinite;
+}
+
+@keyframes eyes-blink {
+  0%, 44%, 50%, 86%, 90%, 94%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(0.08); }
+  88% { transform: scaleY(0.08); }
+  92% { transform: scaleY(0.08); }
+}
+
+.beak-area {
+  position: absolute;
+  left: 0;
+  top: 707px;
+  width: 412px;
+  height: 210px;
+  overflow: hidden;
+}
+
+.beak {
+  position: absolute;
+  width: 629px;
+  height: 404.943px;
+  left: -99px;
+  top: 0;
+}
+
+.footer {
+  position: absolute;
+  left: 20px;
+  width: 372px;
+  top: calc(50% + 30px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  width: 141.9px;
+  height: 44.147px;
+}
+
+.footer-text {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 1.76px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<main class="splash">
+  <header class="status-bar" aria-hidden="true">
+    <span class="status-time">9:30</span>
+    <div class="status-icons">
+      <img class="icon-wifi" src="assets/splash/wifi.svg" alt="" width="17" height="17">
+      <img class="icon-signal" src="assets/splash/signal.svg" alt="" width="17" height="17">
+      <img class="icon-battery" src="assets/splash/battery.svg" alt="" width="8" height="15">
+    </div>
+  </header>
+
+  <img class="feather" src="assets/splash/feather.svg" alt="" width="126" height="69">
+
+  <h1 class="wordmark" aria-label="Aurifold">AURI<br>FOLD</h1>
+
+  <div class="black-bar" aria-hidden="true"></div>
+
+  <img class="eyes" src="assets/splash/eyes.svg" alt="" width="476" height="64">
+
+  <div class="beak-area">
+    <img class="beak" src="assets/splash/beak.svg" alt="" width="629" height="404.943">
+    <div class="footer">
+      <img class="footer-logo" src="assets/splash/insplanet-ci.svg" alt="in'splanet" width="141.9" height="44.147">
+      <p class="footer-text">Published by INSPLANET</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>
