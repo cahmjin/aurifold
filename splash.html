@@ -7,12 +7,11 @@
 <title>Aurifold</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=Roboto:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --cream: #f9f7ef;
   --ink: #000;
-  --status-text: #1d1b20;
   --u: 1px;
 }
 
@@ -36,42 +35,6 @@ body {
 .splash img {
   display: block;
 }
-
-.status-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: calc(52 * var(--u));
-  box-sizing: border-box;
-  padding: calc(10 * var(--u)) calc(24 * var(--u));
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-}
-
-.status-time {
-  font-family: "Roboto", sans-serif;
-  font-weight: 500;
-  font-size: calc(16 * var(--u));
-  line-height: calc(20 * var(--u));
-  letter-spacing: calc(0.16 * var(--u));
-  color: var(--status-text);
-}
-
-.status-icons {
-  position: relative;
-  width: calc(46 * var(--u));
-  height: calc(17 * var(--u));
-}
-
-.status-icons img {
-  position: absolute;
-}
-
-.icon-wifi { width: calc(17 * var(--u)); height: calc(17 * var(--u)); left: 0; top: 0; }
-.icon-signal { width: calc(17 * var(--u)); height: calc(17 * var(--u)); left: calc(16 * var(--u)); top: 0; }
-.icon-battery { width: calc(8 * var(--u)); height: calc(15 * var(--u)); left: calc(38 * var(--u)); top: calc(1 * var(--u)); }
 
 .feather {
   position: absolute;
@@ -186,21 +149,11 @@ body {
   :root { --u: calc(100vw / 412); }
   body { background: var(--cream); display: block; min-height: 0; }
   .splash { width: 100vw; height: 100vh; height: 100dvh; }
-  .status-bar { display: none; }
 }
 </style>
 </head>
 <body>
 <main class="splash">
-  <header class="status-bar" aria-hidden="true">
-    <span class="status-time">9:30</span>
-    <div class="status-icons">
-      <img class="icon-wifi" src="assets/splash/wifi.svg" alt="" width="17" height="17">
-      <img class="icon-signal" src="assets/splash/signal.svg" alt="" width="17" height="17">
-      <img class="icon-battery" src="assets/splash/battery.svg" alt="" width="8" height="15">
-    </div>
-  </header>
-
   <img class="feather" src="assets/splash/feather.svg" alt="" width="126" height="69">
 
   <h1 class="wordmark" aria-label="Aurifold">AURI<br>FOLD</h1>
