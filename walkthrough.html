@@ -96,9 +96,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .image img {
+  flex: none;
   width: calc(var(--img) * var(--u));
   height: auto;
   max-height: 100%;
@@ -108,7 +110,6 @@ body {
 .text {
   position: relative;
   height: calc(130 * var(--u));
-  margin-top: calc(48 * var(--u));
   flex: none;
 }
 
@@ -151,7 +152,7 @@ body {
 .dots {
   flex: none;
   height: calc(8 * var(--u));
-  margin-top: calc(43 * var(--u));
+  margin-top: calc(51 * var(--u));
   display: flex;
   justify-content: center;
   gap: calc(12 * var(--u));
@@ -211,7 +212,7 @@ body {
 <body>
 <main class="screen">
   <div class="carousel" id="carousel">
-    <section class="slide" aria-label="1 / 4" style="--img:288;--line:318">
+    <section class="slide" aria-label="1 / 4" style="--img:277;--line:318">
       <div class="label"><span class="small">Made</span><span class="big">Simple</span></div>
       <div class="image"><img src="assets/walkthrough/image-1.png" alt=""></div>
       <div class="text">
@@ -221,7 +222,7 @@ body {
         <img class="duck" src="assets/walkthrough/duck-1.png" alt="" style="left:calc(343 * var(--u));top:calc(-7 * var(--u));width:calc(46 * var(--u));height:calc(60 * var(--u))">
       </div>
     </section>
-    <section class="slide" aria-label="2 / 4" style="--img:412;--line:271">
+    <section class="slide" aria-label="2 / 4" style="--img:267;--line:271">
       <div class="label"><span class="small">Done</span><span class="big">Right</span></div>
       <div class="image"><img src="assets/walkthrough/image-2.png" alt=""></div>
       <div class="text">
@@ -231,7 +232,7 @@ body {
         <img class="duck" src="assets/walkthrough/duck-2.png" alt="" style="left:calc(312 * var(--u));top:calc(50 * var(--u));width:calc(60 * var(--u));height:calc(78 * var(--u))">
       </div>
     </section>
-    <section class="slide" aria-label="3 / 4" style="--img:344;--line:277">
+    <section class="slide" aria-label="3 / 4" style="--img:412;--line:277">
       <div class="label"><span class="small">Sized</span><span class="big">To Fit</span></div>
       <div class="image"><img src="assets/walkthrough/image-3.png" alt=""></div>
       <div class="text">
