@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f7ef">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aurifold">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --cream: #f9f7ef;
+  --orange: #ff9100;
+  --ink: #181a1b;
+  --u: 1px;
+  /* Desktop frame is the full 917 design: 52 status bar on top, 24 nav bar at the bottom.
+     On phones the real device draws those, so they collapse to the safe-area insets. */
+  --top: calc(52 * var(--u));
+  --bot: calc(24 * var(--u));
+  /* Offset of the Figma frame's bottom edge from the screen bottom. */
+  --fb: calc(var(--bot) - calc(24 * var(--u)));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: calc(412 * var(--u));
+  height: calc(917 * var(--u));
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* never scrollable, so off-screen sheets cannot shift the base */
+  background: var(--cream);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: calc(-0.25 * var(--u));
+  color: var(--ink);
+}
+
+.screen img { display: block; }
+
+:where(.screen) button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Base screen ---------- */
+.logo {
+  position: absolute;
+  left: calc(50% - 63 * var(--u));
+  top: calc(var(--top) + calc(138 * var(--u)));
+  width: calc(126 * var(--u));
+  height: calc(69 * var(--u));
+}
+
+.hero {
+  position: absolute;
+  left: calc(40 * var(--u));
+  top: calc(var(--top) + calc(274 * var(--u)));
+  width: calc(332 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  text-align: center;
+}
+
+.hero .title { display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+
+.hero .welcome {
+  font-weight: 600;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+  color: var(--orange);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Montserrat", "Pretendard", sans-serif;
+  font-weight: 800;
+  font-size: calc(48 * var(--u));
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.hero p {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
+}
+
+.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--fb);
+  height: calc(302 * var(--u));
+  pointer-events: none;
+}
+
+.beak-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.beak {
+  position: absolute;
+  left: calc(-92 * var(--u));
+  top: 0;
+  width: calc(596 * var(--u));
+  height: calc(414 * var(--u));
+}
+
+.eyes {
+  position: absolute;
+  left: calc(-32 * var(--u));
+  top: calc(-76 * var(--u));
+  width: calc(476 * var(--u));
+  height: calc(64 * var(--u));
+}
+
+.actions {
+  position: absolute;
+  left: calc(20 * var(--u));
+  width: calc(372 * var(--u));
+  bottom: calc(var(--fb) + calc(22.5 * var(--u)));
+  height: calc(124 * var(--u));
+}
+
+.btn {
+  position: absolute;
+  height: calc(56 * var(--u));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(20 * var(--u));
+  border: 0;
+  border-radius: calc(999 * var(--u));
+  cursor: pointer;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.btn-primary {
+  left: 0;
+  right: 0;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+}
+
+.btn-link {
+  left: calc(93.5 * var(--u));
+  right: calc(93.5 * var(--u));
+  top: calc(68 * var(--u));
+  background: transparent;
+  font-weight: 600;
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+}
+
+/* ---------- Dim + sheets ---------- */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 26, 27, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+.dim.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 250ms ease;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  padding-bottom: var(--bot);
+  background: #fff;
+  border-radius: calc(24 * var(--u)) calc(24 * var(--u)) 0 0;
+  box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.03),
+              0 calc(8 * var(--u)) calc(24 * var(--u)) calc(-2 * var(--u)) rgba(0, 0, 0, 0.06);
+  transform: translateY(calc(100% + calc(40 * var(--u))));
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 300ms;
+}
+
+.sheet.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Little feather tuft peeking over the top-right of every sheet. */
+.tuft {
+  position: absolute;
+  left: calc(322 * var(--u));
+  top: calc(-17 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(20 * var(--u));
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.handle {
+  display: flex;
+  justify-content: center;
+  padding: calc(16 * var(--u)) 0 calc(12 * var(--u));
+}
+
+.handle i {
+  width: calc(32 * var(--u));
+  height: calc(4 * var(--u));
+  border-radius: 100px;
+  background: #9b9fa6;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Provider sheet */
+.providers { padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u)); }
+
+.providers .list {
+  margin-top: calc(32 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+}
+
+.provider {
+  box-sizing: border-box;
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  background: #fff;
+  border: 1px solid #cbcfd2;
+  border-radius: calc(10 * var(--u));
+  font-weight: 600;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+}
+
+.provider img {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+/* Consent sheet */
+.consent-body { padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(8 * var(--u)); }
+
+.consent-body h2 { margin-bottom: calc(16 * var(--u)); }
+
+.ck {
+  display: block;
+  fill: currentColor;
+  color: #cbcfd2;
+}
+
+[aria-checked="true"] > .ck { color: #3c3e44; }
+
+.all {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(80 * var(--u));
+  padding: calc(8 * var(--u)) calc(40 * var(--u)) calc(8 * var(--u)) 0;
+  gap: calc(8 * var(--u));
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.all .box {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  padding: calc(6 * var(--u));
+}
+
+.all .box span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #e6e8eb;
+  position: relative;
+}
+
+.all[aria-checked="true"] .box span { background: var(--orange); }
+
+.all .box .ck {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #9b9fa6;
+}
+
+.all[aria-checked="true"] .box .ck { color: #3c3e44; }
+
+.all .label {
+  font-weight: 700;
+  font-size: calc(20 * var(--u));
+  line-height: 1.3;
+  color: #3c3e44;
+}
+
+.divider { height: 1px; background: #e6e8eb; }
+
+.items { padding: calc(16 * var(--u)) calc(4 * var(--u)); }
+
+.item { display: flex; align-items: center; min-height: calc(40 * var(--u)); }
+
+.item .cb {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  min-height: calc(40 * var(--u));
+  padding: calc(4 * var(--u));
+  box-sizing: border-box;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item .cb .ck {
+  flex: none;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  /* 24px box with the 20px glyph centred, then 4px leading padding + 8px gap */
+  margin: calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+}
+
+.item .txt {
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #3c3e44;
+}
+
+.item .go, .item .pad {
+  flex: none;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.item .go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.item .go img { width: calc(6 * var(--u)); height: calc(9.832 * var(--u)); }
+
+.cta { padding: calc(20 * var(--u)); }
+
+.cta button {
+  display: block;
+  width: 100%;
+  height: calc(56 * var(--u));
+  border: 0;
+  border-radius: calc(999 * var(--u));
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.cta button:disabled { opacity: 0.4; cursor: default; }
+
+/* Started popup */
+.started .inner {
+  padding: calc(32 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  text-align: center;
+}
+
+.started .duck { width: calc(120 * var(--u)); height: calc(120 * var(--u)); }
+
+.started .text { display: flex; flex-direction: column; gap: calc(16 * var(--u)); width: 100%; }
+
+.started .sub {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #878a92;
+}
+
+.started .cta button { background: #333538; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dim, .dim.on, .sheet, .sheet.open, .cta button { transition: none; }
+}
+
+/* Phones: fill the screen and scale every measurement with the width. */
+@media (max-width: 500px) {
+  :root {
+    --u: calc(100vw / 412);
+    --top: env(safe-area-inset-top, 0px);
+    --bot: env(safe-area-inset-bottom, 0px);
+  }
+  body { background: var(--cream); display: block; min-height: 0; }
+  .screen { width: 100vw; height: 100vh; height: 100dvh; }
+}
+</style>
+</head>
+<body>
+<main class="screen" id="screen">
+  <img class="logo" src="assets/login/logo.svg" alt="" width="126" height="69">
+
+  <div class="hero">
+    <div class="title">
+      <span class="welcome">Welcome</span>
+      <h1>Log-in</h1>
+    </div>
+    <p>이제, 펼쳐볼까요?</p>
+  </div>
+
+  <div class="bottom">
+    <img class="eyes" src="assets/login/eyes.svg" alt="" width="476" height="64">
+    <div class="beak-clip"><img class="beak" src="assets/login/beak.svg" alt="" width="596" height="414"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="kakao" type="button">카카오톡으로 시작하기</button>
+    <button class="btn btn-link" id="other" type="button" aria-haspopup="dialog">다른 방법으로 로그인</button>
+  </div>
+
+  <div class="dim" id="dim"></div>
+
+  <!-- Frame 15312:5228 -->
+  <section class="sheet" id="sheet-other" role="dialog" aria-modal="true" aria-labelledby="t-other" inert>
+    <img class="tuft" src="assets/login/tuft.svg" alt="" width="34" height="20">
+    <div class="handle"><i></i></div>
+    <div class="providers">
+      <h2 id="t-other">다른 방법으로 로그인</h2>
+      <div class="list">
+        <button class="provider" type="button" data-provider="naver"><img src="assets/login/naver.svg" alt="">네이버로 시작하기</button>
+        <button class="provider" type="button" data-provider="google"><img src="assets/login/google.svg" alt="">Google로 시작하기</button>
+        <button class="provider" type="button" data-provider="apple"><img src="assets/login/apple.svg" alt="">Apple로 시작하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frame 15879:19941 -->
+  <section class="sheet" id="sheet-consent" role="dialog" aria-modal="true" aria-labelledby="t-consent" inert>
+    <img class="tuft" src="assets/login/tuft.svg" alt="" width="34" height="20">
+    <div class="handle"><i></i></div>
+    <div class="consent-body">
+      <h2 id="t-consent">서비스 이용을 위해<br>동의가 필요해요</h2>
+      <button class="all" id="all" type="button" role="checkbox" aria-checked="false">
+        <span class="box"><span><svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><path d="M12.104 16.5398L20.513 8.16667L22.1667 9.81345L12.104 19.8333L5.83333 13.5883L7.48582 11.9415L12.104 16.5398Z"/></svg></span></span>
+        <span class="label">모두 동의합니다.</span>
+      </button>
+      <div class="divider"></div>
+      <div class="items" role="group" aria-label="약관 동의">
+        <div class="item">
+          <button class="cb" type="button" role="checkbox" aria-checked="false" data-required="1"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.22906 13.0641L15.9022 5.41667L17.0833 6.59294L8.22906 15.4167L2.91667 10.1226L4.09701 8.94632L8.22906 13.0641Z"/></svg><span class="txt">[필수] 서비스 이용약관</span></button>
+          <button class="go" type="button" aria-label="서비스 이용약관 보기" data-terms="service"><img src="assets/login/chevron.svg" alt=""></button>
+        </div>
+        <div class="item">
+          <button class="cb" type="button" role="checkbox" aria-checked="false" data-required="1"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.22906 13.0641L15.9022 5.41667L17.0833 6.59294L8.22906 15.4167L2.91667 10.1226L4.09701 8.94632L8.22906 13.0641Z"/></svg><span class="txt">[필수] 개인정보 처리방침</span></button>
+          <button class="go" type="button" aria-label="개인정보 처리방침 보기" data-terms="privacy"><img src="assets/login/chevron.svg" alt=""></button>
+        </div>
+        <div class="item">
+          <button class="cb" type="button" role="checkbox" aria-checked="false" data-required="1"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.22906 13.0641L15.9022 5.41667L17.0833 6.59294L8.22906 15.4167L2.91667 10.1226L4.09701 8.94632L8.22906 13.0641Z"/></svg><span class="txt">[필수] 만 14세 이상</span></button>
+          <span class="pad"></span>
+        </div>
+        <div class="item">
+          <button class="cb" type="button" role="checkbox" aria-checked="false"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.22906 13.0641L15.9022 5.41667L17.0833 6.59294L8.22906 15.4167L2.91667 10.1226L4.09701 8.94632L8.22906 13.0641Z"/></svg><span class="txt">[선택] 마케팅 정보 수신 동의</span></button>
+          <span class="pad"></span>
+        </div>
+        <div class="item">
+          <button class="cb" type="button" role="checkbox" aria-checked="false"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.22906 13.0641L15.9022 5.41667L17.0833 6.59294L8.22906 15.4167L2.91667 10.1226L4.09701 8.94632L8.22906 13.0641Z"/></svg><span class="txt">[선택] 업로드 자산의 모델 학습 활용</span></button>
+          <span class="pad"></span>
+        </div>
+      </div>
+    </div>
+    <div class="cta"><button id="agree" type="button" disabled>동의하고 시작하기</button></div>
+  </section>
+
+  <!-- Frame 16015:38049 -->
+  <section class="sheet started" id="sheet-started" role="dialog" aria-modal="true" aria-labelledby="t-started" inert>
+    <img class="tuft" src="assets/login/tuft.svg" alt="" width="34" height="20">
+    <div class="inner">
+      <img class="duck" src="assets/login/duck.png" alt="" width="120" height="120">
+      <div class="text">
+        <h2 id="t-started">1개월 무료체험이<br>시작됐어요!</h2>
+        <p class="sub">상세페이지 + 상품 이미지 제작 무제한 이용<br>(카드 등록 불필요, 자동 결제 없음)</p>
+      </div>
+    </div>
+    <div class="cta"><button id="go-home" type="button">바로 만들어볼게요</button></div>
+  </section>
+</main>
+<script>
+(function () {
+  var dim = document.getElementById('dim');
+  var sheets = {
+    other: document.getElementById('sheet-other'),
+    consent: document.getElementById('sheet-consent'),
+    started: document.getElementById('sheet-started')
+  };
+  var base = [document.querySelector('.actions')];
+  var all = document.getElementById('all');
+  var agree = document.getElementById('agree');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item .cb'));
+  var current = null;
+
+  function show(name) {
+    current = name;
+    Object.keys(sheets).forEach(function (k) {
+      var on = k === name;
+      sheets[k].classList.toggle('open', on);
+      if (on) sheets[k].removeAttribute('inert'); else sheets[k].setAttribute('inert', '');
+    });
+    dim.classList.toggle('on', !!name);
+    base.forEach(function (el) { if (name) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+  }
+
+  function setChecked(el, v) { el.setAttribute('aria-checked', v ? 'true' : 'false'); }
+  function isChecked(el) { return el.getAttribute('aria-checked') === 'true'; }
+
+  function sync() {
+    setChecked(all, items.every(isChecked));
+    agree.disabled = !items.filter(function (b) { return b.dataset.required; }).every(isChecked);
+  }
+
+  function loginSucceeded() {
+    // TODO: real social login
+    show('consent');
+  }
+
+  document.getElementById('other').addEventListener('click', function () { show('other'); });
+  document.getElementById('kakao').addEventListener('click', loginSucceeded);
+  Array.prototype.forEach.call(document.querySelectorAll('.provider'), function (b) {
+    b.addEventListener('click', loginSucceeded);
+  });
+  dim.addEventListener('click', function () { if (current === 'other') show(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current === 'other') show(null); });
+
+  all.addEventListener('click', function () {
+    var v = !isChecked(all);
+    items.forEach(function (b) { setChecked(b, v); });
+    sync();
+  });
+  items.forEach(function (b) {
+    b.addEventListener('click', function () { setChecked(b, !isChecked(b)); sync(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.go'), function (b) {
+    b.addEventListener('click', function () {
+      // TODO: open terms
+    });
+  });
+  agree.addEventListener('click', function () {
+    if (!agree.disabled) location.href = 'plan.html';
+  });
+  document.getElementById('go-home').addEventListener('click', function () {
+    // TODO: go to home
+  });
+
+  // login.html#started shows the free-trial popup; #consent shows the consent sheet pre-checked (matches the design frame).
+  if (location.hash === '#started') show('started');
+  else if (location.hash === '#consent') {
+    items.forEach(function (b) { setChecked(b, true); });
+    sync();
+    show('consent');
+  }
+})();
+</script>
+</body>
+</html>

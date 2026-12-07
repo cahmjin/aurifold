@@ -16,7 +16,7 @@
 <style>
 :root {
   --cream: #f9f7ef;
-  --orange: #ff9411;
+  --orange: #ff9100;
   --u: 1px;
   --ab: calc(calc(96 * var(--u)) + env(safe-area-inset-bottom, 0px));
 }
@@ -342,9 +342,7 @@ body {
 
   btn.addEventListener('click', function () {
     if (page < last) go(page + 1);
-    else {
-      // TODO: go to login
-    }
+    else location.href = 'event.html';
   });
 
   document.addEventListener('keydown', function (e) {

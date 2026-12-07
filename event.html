@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd631">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aurifold">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&text=free&display=swap">
+<style>
+:root {
+  --yellow: #ffd631;
+  --orange: #ff9100;
+  --text: #181a1b;
+  --text-2: #3c3e44;
+  --text-3: #878a92;
+  --u: 1px;
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: calc(412 * var(--u));
+  height: calc(917 * var(--u));
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: calc(-0.25 * var(--u));
+  color: var(--text);
+}
+
+.screen img { display: block; }
+.screen p { margin: 0; }
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll::-webkit-scrollbar { display: none; }
+
+/* Hero (Figma frame minus the 52px status bar) */
+.hero {
+  position: relative;
+  height: calc(calc(865 * var(--u)) + var(--st));
+  background: var(--yellow);
+  overflow: hidden;
+}
+
+.hero > * { position: absolute; }
+
+.free {
+  left: calc(-45 * var(--u));
+  top: calc(calc(185 * var(--u)) + var(--st));
+  font-family: "Montserrat", "Pretendard", sans-serif;
+  font-weight: 800;
+  font-size: calc(240 * var(--u));
+  line-height: 1;
+  letter-spacing: 0;
+  color: #fff;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.duck {
+  left: calc(70 * var(--u));
+  top: calc(calc(135 * var(--u)) + var(--st));
+  width: calc(258 * var(--u));
+  height: calc(321 * var(--u));
+}
+
+.spark {
+  left: calc(110.87 * var(--u));
+  top: calc(calc(150 * var(--u)) + var(--st));
+  width: calc(37.58 * var(--u));
+  height: calc(49.38 * var(--u));
+}
+
+.hero-text {
+  left: 0;
+  width: 100%;
+  top: calc(calc(502 * var(--u)) + var(--st));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  text-align: center;
+}
+
+.hero-title { display: flex; flex-direction: column; gap: calc(16 * var(--u)); width: 100%; }
+
+.hero-title .eyebrow {
+  font-weight: 600;
+  font-size: calc(20 * var(--u));
+  line-height: 1.3;
+}
+
+.hero-title .big {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  font-size: calc(48 * var(--u));
+  line-height: 1;
+}
+
+.hero-title .big .light { font-weight: 300; }
+.hero-title .big .bold { font-weight: 700; }
+
+.hero-desc {
+  font-weight: 400;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+}
+
+.chevron {
+  left: calc(190 * var(--u));
+  top: calc(calc(762 * var(--u)) + var(--st));
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.appbar {
+  left: 0;
+  top: var(--st);
+  width: calc(412 * var(--u));
+  height: calc(64 * var(--u));
+}
+
+.appbar img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  left: calc(8 * var(--u));
+  top: calc(8 * var(--u));
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Point sections */
+.point {
+  padding: calc(80 * var(--u)) calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+}
+
+.point .texts {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+  text-align: center;
+}
+
+.point .titles { display: flex; flex-direction: column; gap: calc(12 * var(--u)); font-weight: 700; }
+
+.point .label {
+  font-size: calc(18 * var(--u));
+  line-height: calc(24 * var(--u));
+  color: var(--orange);
+}
+
+.point h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.point .sub {
+  font-weight: 400;
+  font-size: calc(18 * var(--u));
+  line-height: calc(24 * var(--u));
+  color: var(--text-2);
+}
+
+.point .card {
+  width: calc(372 * var(--u));
+  height: calc(216 * var(--u));
+}
+
+/* Share */
+.share {
+  padding: 0 calc(20 * var(--u)) calc(40 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+}
+
+.share h3 {
+  margin: 0;
+  align-self: stretch;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: calc(22 * var(--u));
+  color: var(--text-2);
+}
+
+.share-icons {
+  position: relative;
+  width: calc(231 * var(--u));
+  height: calc(53 * var(--u));
+}
+
+.share-icons button {
+  position: absolute;
+  top: 0;
+  width: calc(53 * var(--u));
+  height: calc(53 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: url(assets/event/share.png) no-repeat;
+  background-size: calc(231 * var(--u)) calc(53 * var(--u));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.share-icons button:nth-child(1) { left: calc(28 * var(--u)); background-position: calc(-28 * var(--u)) 0; }
+.share-icons button:nth-child(2) { left: calc(97 * var(--u)); background-position: calc(-97 * var(--u)) 0; }
+.share-icons button:nth-child(3) { left: calc(165.5 * var(--u)); background-position: calc(-165.5 * var(--u)) 0; }
+
+/* Notes */
+.notes {
+  border-top: calc(8 * var(--u)) solid #e6e8eb;
+  padding: 0 calc(20 * var(--u)) var(--sb);
+}
+
+.notes-inner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+  padding: calc(40 * var(--u)) 0 calc(24 * var(--u)); /* Figma: 48px top padding overlaps the 8px border */
+}
+
+.notes h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: calc(22 * var(--u));
+  color: var(--text-2);
+}
+
+.notes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+
+.notes li {
+  display: flex;
+  gap: calc(8 * var(--u));
+  align-items: flex-start;
+  font-weight: 400;
+  font-size: calc(15 * var(--u));
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+
+.notes li::before {
+  content: "";
+  flex: none;
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  margin-top: calc(9 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: var(--text-3);
+  opacity: 0.76;
+}
+
+.notes li:nth-child(2)::before { background: #6d7178; }
+
+.cta-wrap { padding: calc(20 * var(--u)) 0; }
+
+.cta {
+  display: block;
+  width: calc(372 * var(--u));
+  height: calc(56 * var(--u));
+  border: 0;
+  border-radius: calc(999 * var(--u));
+  background: #333538;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Phones: fill the screen and scale every measurement with the width. */
+@media (max-width: 500px) {
+  :root { --u: calc(100vw / 412); }
+  body { background: #fff; display: block; min-height: 0; }
+  .screen { width: 100vw; height: 100vh; height: 100dvh; }
+}
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="scroll">
+    <section class="hero">
+      <p class="free" aria-hidden="true">free</p>
+      <img class="duck" src="assets/event/duck.png" alt="">
+      <img class="spark" src="assets/event/spark.svg" alt="">
+      <div class="hero-text">
+        <div class="hero-title">
+          <p class="eyebrow">매출을 올리는 상세페이지</p>
+          <div class="big"><p class="light">지금 시작하면</p><p class="bold">1개월 무료!</p></div>
+        </div>
+        <p class="hero-desc">카드 등록도, 자동 결제도 없어요.<br>1개월 무료 체험, 부담 없이 써보세요.</p>
+      </div>
+      <img class="chevron" src="assets/event/chevron.svg" alt="">
+      <div class="appbar">
+        <img src="assets/event/close.svg" alt="">
+        <button class="close" id="close" type="button" aria-label="닫기"></button>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="texts">
+        <div class="titles">
+          <p class="label">Point 01</p>
+          <h2>올리기만 해도<br>팔리는 순서로 놓여요</h2>
+        </div>
+        <p class="sub">사진만 보고 문구부터 구성까지,<br>알아서 채워드려요</p>
+      </div>
+      <img class="card" src="assets/event/card-1.svg" alt="">
+    </section>
+
+    <section class="point">
+      <div class="texts">
+        <div class="titles">
+          <p class="label">Point 02</p>
+          <h2>배경이 바뀌어도<br>상품은 그대로예요</h2>
+        </div>
+        <p class="sub">배경만 예쁘게 바꿔서,<br>마켓용과 SNS용까지 한 번에</p>
+      </div>
+      <img class="card" src="assets/event/card-2.svg" alt="">
+    </section>
+
+    <section class="point">
+      <div class="texts">
+        <div class="titles">
+          <p class="label">Point 03</p>
+          <h2>한 문장이면<br>분위기가 달라져요</h2>
+        </div>
+        <p class="sub">마음에 안 드는 곳은,<br>대화하듯이 입력하면 돼요</p>
+      </div>
+      <img class="card" src="assets/event/card-3.svg" alt="">
+    </section>
+
+    <section class="share">
+      <h3>공유하기</h3>
+      <div class="share-icons">
+        <button type="button" aria-label="공유하기 1"></button>
+        <button type="button" aria-label="공유하기 2"></button>
+        <button type="button" aria-label="공유하기 3"></button>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div class="notes-inner">
+        <h3>꼭 알아두세요.</h3>
+        <ul>
+          <li>체험이 끝나도 걱정 마세요. 상품 이미지는 계속 무료예요.</li>
+          <li>상세페이지를 더 만들고 싶을 때만 Lite로 바꾸면 돼요.</li>
+        </ul>
+      </div>
+      <div class="cta-wrap">
+        <button class="cta" id="start" type="button">무료로 시작하기</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  document.getElementById('close').addEventListener('click', function () {
+    if (history.length > 1) history.back();
+    else location.href = 'walkthrough.html';
+  });
+
+  document.getElementById('start').addEventListener('click', function () {
+    location.href = 'login.html';
+  });
+
+  document.querySelectorAll('.share-icons button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      // TODO: share
+    });
+  });
+})();
+</script>
+</body>
+</html>
