@@ -132,23 +132,34 @@ body {
   left: 0;
   bottom: 0;
   width: calc(412 * var(--u));
-  height: calc(210 * var(--u));
+  height: calc(214 * var(--u));
   overflow: hidden;
 }
 
 .beak {
   position: absolute;
-  width: calc(629 * var(--u));
-  height: calc(404.943 * var(--u));
-  left: calc(-99 * var(--u));
-  top: 0;
+  width: calc(596 * var(--u));
+  height: calc(413.361 * var(--u));
+  left: calc(-83 * var(--u));
+  top: calc(5.64 * var(--u));
+}
+
+.beak-shine {
+  position: absolute;
+  left: calc(90.28 * var(--u));
+  top: calc(62.22 * var(--u));
+  width: calc(99.29 * var(--u));
+  height: calc(25.41 * var(--u));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(-35.07deg);
 }
 
 .footer {
   position: absolute;
   left: calc(20 * var(--u));
   width: calc(372 * var(--u));
-  top: calc(50% + calc(30 * var(--u)));
+  top: calc(50% + calc(32 * var(--u)));
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -194,7 +205,8 @@ body {
   <img class="eyes" src="assets/splash/eyes.svg" alt="" width="476" height="64">
 
   <div class="beak-area">
-    <img class="beak" src="assets/splash/beak.svg" alt="" width="629" height="404.943">
+    <img class="beak" src="assets/splash/beak.svg" alt="" width="596" height="413.361">
+    <div class="beak-shine"></div>
     <div class="footer">
       <img class="footer-logo" src="assets/splash/insplanet-ci.svg" alt="in'splanet" width="141.9" height="44.147">
       <p class="footer-text">Published by INSPLANET</p>
