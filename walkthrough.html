@@ -18,6 +18,7 @@
   --cream: #f9f7ef;
   --orange: #ff9411;
   --u: 1px;
+  --ab: calc(calc(96 * var(--u)) + env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -32,6 +33,7 @@ body {
 .screen {
   width: calc(412 * var(--u));
   height: calc(917 * var(--u));
+  position: relative;
   overflow: hidden;
   background: var(--cream);
   display: flex;
@@ -59,11 +61,13 @@ body {
 }
 
 .slide {
+  position: relative;
   flex: 0 0 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   box-sizing: border-box;
-  padding-top: calc(calc(48 * var(--u)) + env(safe-area-inset-top));
+  padding-top: calc(calc(77.5 * var(--u)) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--ab) + calc(53.5 * var(--u)));
   display: flex;
   flex-direction: column;
 }
@@ -137,50 +141,61 @@ body {
 
 .line {
   position: absolute;
-  top: calc(50 * var(--u));
-  height: calc(4 * var(--u));
-  left: calc(var(--line) * var(--u));
+  left: calc(264 * var(--u));
   right: 0;
+  bottom: calc(var(--ab) + calc(var(--lb, 30) * var(--u)));
+  height: calc(4 * var(--u));
   background: #000;
-  z-index: 1;
 }
 
 .duck {
   position: absolute;
+  left: calc(var(--dx) * var(--u));
+  bottom: calc(var(--ab) + calc(var(--db) * var(--u)));
+  width: calc(var(--dw) * var(--u));
+  height: auto;
 }
 
-.dots {
-  flex: none;
-  height: calc(8 * var(--u));
-  margin-top: calc(51 * var(--u));
-  display: flex;
-  justify-content: center;
-  gap: calc(12 * var(--u));
-}
-
-.dot {
-  width: calc(8 * var(--u));
-  height: calc(8 * var(--u));
-  border-radius: calc(999 * var(--u));
-  background: rgba(0, 0, 0, 0.2);
-  transition: width 250ms ease, background-color 250ms ease;
-}
-
-.dot.on {
-  width: calc(24 * var(--u));
-  background: var(--orange);
-}
-
+/* Button area floats over the carousel so the ducks can hang into it. */
 .actions {
-  flex: none;
-  margin-top: calc(24 * var(--u));
-  padding: calc(20 * var(--u));
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(96 * var(--u));
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  left: calc(25 * var(--u));
+  top: calc(13 * var(--u));
+  width: calc(70 * var(--u));
+  height: calc(70 * var(--u));
+  transform: rotate(-90deg);
+  transition: opacity 200ms ease;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ring .track { stroke: rgba(0, 0, 0, 0.12); }
+
+.ring .fill {
+  stroke: var(--orange);
+  stroke-dasharray: var(--p, 25) 100;
+  transition: stroke-dasharray 350ms ease;
 }
 
 .next {
-  display: block;
-  width: 100%;
+  position: absolute;
+  left: calc(32 * var(--u));
+  top: calc(20 * var(--u));
+  width: calc(56 * var(--u));
   height: calc(56 * var(--u));
+  padding: 0;
   border: 0;
   border-radius: calc(999 * var(--u));
   background: #000;
@@ -189,16 +204,48 @@ body {
   font-weight: 700;
   font-size: calc(18 * var(--u));
   letter-spacing: inherit;
+  white-space: nowrap;
+  overflow: hidden;
   cursor: pointer;
+  pointer-events: auto;
+  transition: left 350ms ease, width 350ms ease;
 }
 
-.bottom {
-  flex: none;
-  height: env(safe-area-inset-bottom, 0px);
+.next svg,
+.next span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 200ms ease;
 }
+
+.next svg {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.next span { opacity: 0; }
+
+.sitter {
+  position: absolute;
+  left: calc(316 * var(--u));
+  top: calc(-23 * var(--u));
+  width: calc(47 * var(--u));
+  height: auto;
+  opacity: 0;
+  transform: translateY(calc(-8 * var(--u)));
+  transition: opacity 200ms ease, transform 300ms ease;
+}
+
+.screen.last .ring { opacity: 0; }
+.screen.last .next { left: calc(20 * var(--u)); width: calc(372 * var(--u)); }
+.screen.last .next svg { opacity: 0; }
+.screen.last .next span { opacity: 1; transition-delay: 150ms; }
+.screen.last .sitter { opacity: 1; transform: none; transition-delay: 250ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot { transition: none; }
+  .ring, .ring .fill, .next, .next svg, .next span, .sitter { transition: none; }
 }
 
 /* Phones: fill the screen and scale every measurement with the width. */
@@ -210,72 +257,78 @@ body {
 </style>
 </head>
 <body>
-<main class="screen">
+<main class="screen" id="screen">
   <div class="carousel" id="carousel">
-    <section class="slide" aria-label="1 / 4" style="--img:277;--line:318">
+    <section class="slide" aria-label="1 / 4" style="--img:277">
       <div class="label"><span class="small">Made</span><span class="big">Simple</span></div>
       <div class="image"><img src="assets/walkthrough/image-1.png" alt=""></div>
       <div class="text">
         <h2>사진을 올리면<br>상세페이지가 펼쳐져요</h2>
-        <p>몇 가지만 답하면, 문구부터 디자인까지<br>알아서 채워드려요.</p>
-        <div class="line" aria-hidden="true"></div>
-        <img class="duck" src="assets/walkthrough/duck-1.png" alt="" style="left:calc(343 * var(--u));top:calc(-7 * var(--u));width:calc(46 * var(--u));height:calc(60 * var(--u))">
+        <p>문구부터 디자인까지<br>알아서 채워드려요.</p>
       </div>
+      <div class="line" aria-hidden="true"></div>
+      <img class="duck" src="assets/walkthrough/duck-1.png" alt="" style="--dx:315;--db:31;--dw:46">
     </section>
-    <section class="slide" aria-label="2 / 4" style="--img:267;--line:271">
+    <section class="slide" aria-label="2 / 4" style="--img:267">
       <div class="label"><span class="small">Done</span><span class="big">Right</span></div>
       <div class="image"><img src="assets/walkthrough/image-2.png" alt=""></div>
       <div class="text">
         <h2>말하지 않아도<br>사진에서 찾아내요</h2>
         <p>긴 설명 대신, 사진으로.<br>나머지는 맡겨주세요.</p>
-        <div class="line" aria-hidden="true"></div>
-        <img class="duck" src="assets/walkthrough/duck-2.png" alt="" style="left:calc(312 * var(--u));top:calc(50 * var(--u));width:calc(60 * var(--u));height:calc(78 * var(--u))">
       </div>
+      <div class="line" aria-hidden="true"></div>
+      <img class="duck" src="assets/walkthrough/duck-2.png" alt="" style="--dx:315;--db:-44;--dw:60">
     </section>
-    <section class="slide" aria-label="3 / 4" style="--img:412;--line:277">
+    <section class="slide" aria-label="3 / 4" style="--img:412">
       <div class="label"><span class="small">Sized</span><span class="big">To Fit</span></div>
       <div class="image"><img src="assets/walkthrough/image-3.png" alt=""></div>
       <div class="text">
         <h2>마켓에도 SNS에도<br>규격에 맞춰 나와요</h2>
         <p>대표 이미지부터 홍보 이미지까지,<br>올릴 곳만 고르면 돼요.</p>
-        <div class="line" aria-hidden="true"></div>
-        <img class="duck" src="assets/walkthrough/duck-3.png" alt="" style="left:calc(312 * var(--u));top:calc(-14 * var(--u));width:calc(65 * var(--u));height:calc(68 * var(--u))">
       </div>
+      <div class="line" aria-hidden="true" style="--lb:20"></div>
+      <img class="duck" src="assets/walkthrough/duck-3.png" alt="" style="--dx:332;--db:14;--dw:52">
     </section>
-    <section class="slide" aria-label="4 / 4" style="--img:348;--line:253">
+    <section class="slide" aria-label="4 / 4" style="--img:348">
       <div class="label"><span class="small">Started</span><span class="big">Free</span></div>
       <div class="image"><img src="assets/walkthrough/image-4.png" alt=""></div>
       <div class="text">
         <h2>지금 시작하면<br>한 달은 무료예요</h2>
         <p>카드 등록도, 자동 결제도 없어요.<br>써보고 결정하세요.</p>
-        <div class="line" aria-hidden="true"></div>
-        <img class="duck" src="assets/walkthrough/duck-4.png" alt="" style="left:calc(319 * var(--u));top:calc(-8 * var(--u));width:calc(46 * var(--u));height:calc(60 * var(--u))">
       </div>
     </section>
   </div>
 
-  <div class="dots" aria-hidden="true">
-    <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-  </div>
-
   <div class="actions">
-    <button class="next" id="next" type="button">다음</button>
+    <svg class="ring" id="ring" viewBox="0 0 70 70" aria-hidden="true">
+      <mask id="seg"><circle cx="35" cy="35" r="33.5" pathLength="100" stroke="#fff" stroke-dasharray="22 3" stroke-dashoffset="-1.5"/></mask>
+      <g mask="url(#seg)">
+        <circle class="track" cx="35" cy="35" r="33.5"/>
+        <circle class="fill" cx="35" cy="35" r="33.5" pathLength="100"/>
+      </g>
+    </svg>
+    <button class="next" id="next" type="button" aria-label="다음">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12M13 7l5 5-5 5"/></svg>
+      <span>무료로 시작하기</span>
+    </button>
+    <img class="sitter" src="assets/walkthrough/duck-4.png" alt="">
   </div>
-  <div class="bottom"></div>
 </main>
 <script>
 (function () {
   var car = document.getElementById('carousel');
   var btn = document.getElementById('next');
-  var dots = document.querySelectorAll('.dot');
+  var screen = document.getElementById('screen');
+  var ring = document.getElementById('ring');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var page = 0, ticking = false, last = dots.length - 1;
+  var page = 0, ticking = false, last = 3;
 
   function update() {
     ticking = false;
     page = Math.max(0, Math.min(last, Math.round(car.scrollLeft / car.clientWidth)));
-    dots.forEach(function (d, i) { d.classList.toggle('on', i === page); });
-    btn.textContent = page === last ? '무료로 시작하기' : '다음';
+    ring.style.setProperty('--p', (page + 1) * 25);
+    screen.classList.toggle('last', page === last);
+    btn.setAttribute('aria-label', page === last ? '무료로 시작하기' : '다음');
   }
 
   function go(i) {
