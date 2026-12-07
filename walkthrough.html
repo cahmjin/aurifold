@@ -63,7 +63,7 @@ body {
   scroll-snap-align: start;
   scroll-snap-stop: always;
   box-sizing: border-box;
-  padding-top: calc(100 * var(--u));
+  padding-top: calc(calc(48 * var(--u)) + env(safe-area-inset-top));
   display: flex;
   flex-direction: column;
 }
@@ -141,6 +141,7 @@ body {
   left: calc(var(--line) * var(--u));
   right: 0;
   background: #000;
+  z-index: 1;
 }
 
 .duck {
@@ -192,7 +193,7 @@ body {
 
 .bottom {
   flex: none;
-  height: max(calc(24 * var(--u)), env(safe-area-inset-bottom));
+  height: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-reduced-motion: reduce) {
