@@ -85,11 +85,13 @@ body {
 }
 
 .duck {
-  left: calc(70 * var(--u));
-  top: calc(calc(135 * var(--u)) + var(--st));
-  width: calc(258 * var(--u));
-  height: calc(321 * var(--u));
+  left: calc(80 * var(--u));
+  top: calc(calc(132 * var(--u)) + var(--st));
+  width: calc(232 * var(--u));
+  height: calc(349 * var(--u));
+  z-index: 1; /* the walking duck passes in front of the spark */
 }
+.duck img { display: block; width: 100%; height: 100%; }
 
 .spark {
   left: calc(110.87 * var(--u));
@@ -339,7 +341,10 @@ body {
   <div class="scroll">
     <section class="hero">
       <p class="free" aria-hidden="true">free</p>
-      <img class="duck" src="assets/event/duck.png" alt="">
+      <picture class="duck">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/event/duck-walk-still.webp">
+        <img src="assets/event/duck-walk.webp" alt="" width="354" height="533">
+      </picture>
       <img class="spark" src="assets/event/spark.svg" alt="">
       <div class="hero-text">
         <div class="hero-title">
