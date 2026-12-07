@@ -172,6 +172,9 @@ body {
   white-space: nowrap;
 }
 
+.splash { transition: opacity 300ms ease; }
+.splash.leaving { opacity: 0; }
+
 /* Phones: fill the screen and scale every measurement with the width. */
 @media (max-width: 500px) {
   :root { --u: calc(100vw / 412); }
@@ -198,5 +201,15 @@ body {
     </div>
   </div>
 </main>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var go = function () { location.replace('walkthrough.html'); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+    document.querySelector('.splash').classList.add('leaving');
+    setTimeout(go, 300);
+  }, 2600);
+});
+</script>
 </body>
 </html>
