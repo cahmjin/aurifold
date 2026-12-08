@@ -91,7 +91,16 @@ body {
   height: calc(339 * var(--u));
   z-index: 1;
 }
-.duck img { display: block; width: 100%; height: 100%; }
+.duck { overflow: hidden; }
+/* 14 frames side by side, stepped so the bubble below can stay in sync. */
+.duck img {
+  display: block;
+  width: 1400%;
+  max-width: none;
+  height: 100%;
+}
+.hero.play .duck img { animation: duck-walk 924ms steps(14) infinite; }
+@keyframes duck-walk { to { transform: translateX(-100%); } }
 
 .bubble {
   left: calc(298 * var(--u));
@@ -99,6 +108,17 @@ body {
   width: calc(88 * var(--u));
   height: calc(102 * var(--u));
   z-index: 2;
+}
+/* Shown only on the frames where the duck leans right (frames 9-13, 0, 1). */
+.hero.play .bubble { animation: bubble-pop 924ms step-end infinite; }
+@keyframes bubble-pop {
+  0% { opacity: 1; }
+  14.2857% { opacity: 0; }
+  64.2857% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.play .duck img, .hero.play .bubble { animation: none; }
 }
 .bubble svg { display: block; width: 100%; height: 100%; }
 .bubble p {
@@ -359,10 +379,9 @@ body {
   <div class="scroll">
     <section class="hero">
       <p class="free" aria-hidden="true">free</p>
-      <picture class="duck">
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/event/duck-walk-still.webp">
-        <img src="assets/event/duck-walk.webp" alt="" width="514" height="689">
-      </picture>
+      <div class="duck">
+        <img id="duck" src="assets/event/duck-walk-strip.webp" alt="" width="7196" height="689">
+      </div>
       <div class="bubble">
         <svg viewBox="0 0 88 102" aria-hidden="true"><path fill="#181a1b" d="M44 2A40 40 0 0 1 72.28 70.28L44.87 97.47Q42.89 99.45 42.13 96.75L38.76 84.68Q37.89 81.59 35.26 81A40 40 0 0 1 44 2Z"/></svg>
         <p>무료!</p>
@@ -439,6 +458,11 @@ body {
 </main>
 <script>
 (function () {
+  // Start the duck and the bubble together once the frames are in.
+  var duck = document.getElementById('duck');
+  var play = function () { duck.closest('.hero').classList.add('play'); };
+  if (duck.complete) play(); else duck.addEventListener('load', play);
+
   document.getElementById('close').addEventListener('click', function () {
     if (history.length > 1) history.back();
     else location.href = 'walkthrough.html';
