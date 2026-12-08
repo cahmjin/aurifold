@@ -93,6 +93,29 @@ body {
 }
 .duck img { display: block; width: 100%; height: 100%; }
 
+.bubble {
+  left: calc(298 * var(--u));
+  top: calc(calc(84 * var(--u)) + var(--st));
+  width: calc(88 * var(--u));
+  height: calc(100 * var(--u));
+  z-index: 2;
+}
+.bubble svg { display: block; width: 100%; height: 100%; }
+.bubble p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(84 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: calc(25 * var(--u));
+  letter-spacing: calc(-0.5 * var(--u));
+  color: #fff;
+}
+
 .hero-text {
   left: 0;
   width: 100%;
@@ -340,6 +363,10 @@ body {
         <source media="(prefers-reduced-motion: reduce)" srcset="assets/event/duck-walk-still.webp">
         <img src="assets/event/duck-walk.webp" alt="" width="514" height="689">
       </picture>
+      <div class="bubble">
+        <svg viewBox="0 0 88 100" aria-hidden="true"><path fill="#181a1b" d="M44 2a40 40 0 0 1 28.3 68.3L27 97.5a3 3 0 0 1-4.900-1.700L20 74A40 40 0 0 1 44 2z"/></svg>
+        <p>무료!</p>
+      </div>
       <div class="hero-text">
         <div class="hero-title">
           <p class="eyebrow">매출을 올리는 상세페이지</p>
