@@ -339,6 +339,7 @@ body {
   :root { --u: calc(100vw / 412); }
   /* iOS tints the status bar from the page background, so match the hero. */
   html, body { background: var(--yellow); }
+  html.past-hero, html.past-hero body { background: #fff; }
   body { display: block; min-height: 0; }
   .screen { width: 100vw; height: 100vh; height: 100dvh; }
 }
@@ -428,6 +429,20 @@ body {
   var duck = document.getElementById('duck');
   var play = function () { duck.closest('.hero').classList.add('play'); };
   if (duck.complete) play(); else duck.addEventListener('load', play);
+
+  // The status bar takes the page background: yellow over the hero, white below it.
+  var root = document.documentElement;
+  var scroller = document.querySelector('.scroll');
+  var hero = document.querySelector('.hero');
+  var theme = document.querySelector('meta[name="theme-color"]');
+  var tint = function () {
+    var past = hero.getBoundingClientRect().bottom <= 24;
+    if (past === root.classList.contains('past-hero')) return;
+    root.classList.toggle('past-hero', past);
+    theme.setAttribute('content', past ? '#ffffff' : '#ffd631');
+  };
+  scroller.addEventListener('scroll', tint, { passive: true });
+  tint();
 
   document.getElementById('close').addEventListener('click', function () {
     if (history.length > 1) history.back();
