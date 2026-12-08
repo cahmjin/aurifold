@@ -315,7 +315,21 @@ body {
 
 .notes li:nth-child(2)::before { background: #6d7178; }
 
-.cta-wrap { padding: calc(20 * var(--u)) 0; }
+/* Room under the notes for the floating button. */
+.cta-space { height: calc(calc(96 * var(--u)) + var(--sb)); }
+
+/* The start button floats over the page, pinned to the bottom of the screen. */
+.cta-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: calc(20 * var(--u)) 0 calc(calc(20 * var(--u)) + var(--sb));
+  pointer-events: none;
+}
 
 .cta {
   display: block;
@@ -332,6 +346,7 @@ body {
   letter-spacing: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
 }
 
 /* Phones: fill the screen and scale every measurement with the width. */
@@ -417,10 +432,11 @@ body {
           <li>상세페이지를 더 만들고 싶을 때만 Lite로 바꾸면 돼요.</li>
         </ul>
       </div>
-      <div class="cta-wrap">
-        <button class="cta" id="start" type="button">무료로 시작하기</button>
-      </div>
+      <div class="cta-space"></div>
     </section>
+  </div>
+  <div class="cta-wrap">
+    <button class="cta" id="start" type="button">무료로 시작하기</button>
   </div>
 </main>
 <script>
