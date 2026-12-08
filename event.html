@@ -324,7 +324,9 @@ body {
 /* Phones: fill the screen and scale every measurement with the width. */
 @media (max-width: 500px) {
   :root { --u: calc(100vw / 412); }
-  body { background: #fff; display: block; min-height: 0; }
+  /* iOS tints the status bar from the page background, so match the hero. */
+  html, body { background: var(--yellow); }
+  body { display: block; min-height: 0; }
   .screen { width: 100vw; height: 100vh; height: 100dvh; }
 }
 </style>
