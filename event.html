@@ -329,6 +329,20 @@ body {
   justify-content: center;
   padding: calc(20 * var(--u)) 0 calc(calc(20 * var(--u)) + var(--sb));
   pointer-events: none;
+  /* Tucked below the screen over the hero; slides up once the page scrolls. */
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 320ms;
+}
+
+.cta-on .cta-wrap {
+  transform: none;
+  visibility: visible;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-wrap, .cta-on .cta-wrap { transition: none; }
 }
 
 .cta {
@@ -450,8 +464,11 @@ body {
   var root = document.documentElement;
   var scroller = document.querySelector('.scroll');
   var hero = document.querySelector('.hero');
+  var screen = document.querySelector('.screen');
   var theme = document.querySelector('meta[name="theme-color"]');
   var tint = function () {
+    // The start button shows once the hero has started to scroll away.
+    screen.classList.toggle('cta-on', scroller.scrollTop > 48);
     var past = hero.getBoundingClientRect().bottom <= 24;
     if (past === root.classList.contains('past-hero')) return;
     root.classList.toggle('past-hero', past);
