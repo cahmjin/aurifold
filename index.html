@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold · 화면 바로가기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Dummy gate: a plain index of every built screen and state. Not part of the app design. */
+:root { --ink: #181a1b; --sub: #6d7178; --line: #e6e8eb; --orange: #f56900; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -0.25px;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 32px) 20px calc(env(safe-area-inset-bottom) + 48px);
+}
+h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; }
+.lead { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--sub); }
+h2 {
+  margin: 36px 0 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--orange);
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-bottom: 1px solid var(--line); }
+a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 4px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+a:active { background: #f4f5f6; }
+.name { flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+.note { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--sub); }
+.id {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.arrow { flex: none; width: 8px; height: 8px; border-top: 1.5px solid #9a9ea5; border-right: 1.5px solid #9a9ea5; transform: rotate(45deg); margin-right: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>화면 바로가기</h1>
+  <p class="lead">코딩된 화면을 바로 여는 임시 페이지예요. 앱 화면이 아니에요.</p>
+
+  <h2>스플래시 · 워크스루</h2>
+  <ul>
+    <li><a href="splash.html"><span class="name">스플래시<span class="note">끝나면 워크스루로 넘어가요</span></span><span class="id">COM01010</span><span class="arrow"></span></a></li>
+    <li><a href="walkthrough.html"><span class="name">워크스루</span><span class="id">COM02010</span><span class="arrow"></span></a></li>
+  </ul>
+
+  <h2>로그인 / 회원가입</h2>
+  <ul>
+    <li><a href="event.html"><span class="name">무료체험 안내</span><span class="id">COM03031</span><span class="arrow"></span></a></li>
+    <li><a href="login.html"><span class="name">로그인</span><span class="id">COM03020</span><span class="arrow"></span></a></li>
+    <li><a href="login.html#consent"><span class="name">약관 동의<span class="note">로그인 위 시트</span></span><span class="id">COM03010</span><span class="arrow"></span></a></li>
+    <li><a href="plan.html"><span class="name">구독 안내</span><span class="id">COM03030</span><span class="arrow"></span></a></li>
+    <li><a href="login.html#started"><span class="name">무료체험 시작 팝업<span class="note">로그인 위 시트</span></span><span class="id">COM03032</span><span class="arrow"></span></a></li>
+  </ul>
+
+  <h2>전체메뉴</h2>
+  <ul>
+    <li><a href="menu.html"><span class="name">전체메뉴</span><span class="id">COM04010</span><span class="arrow"></span></a></li>
+  </ul>
+
+  <h2>계정관리</h2>
+  <ul>
+    <li><a href="account.html"><span class="name">계정관리</span><span class="id">COM05010</span><span class="arrow"></span></a></li>
+    <li><a href="account.html#profile"><span class="name">프로필 이미지<span class="note">계정관리 위 시트</span></span><span class="id">COM05011</span><span class="arrow"></span></a></li>
+    <li><a href="account.html#logout"><span class="name">로그아웃 팝업</span><span class="id">COM05012</span><span class="arrow"></span></a></li>
+    <li><a href="nickname.html"><span class="name">닉네임 변경</span><span class="id">COM05030</span><span class="arrow"></span></a></li>
+  </ul>
+
+  <h2>회원탈퇴</h2>
+  <ul>
+    <li><a href="withdraw.html#reason"><span class="name">탈퇴 사유</span><span class="id">COM05020</span><span class="arrow"></span></a></li>
+    <li><a href="withdraw.html#notice"><span class="name">유의사항</span><span class="id">COM05021</span><span class="arrow"></span></a></li>
+    <li><a href="withdraw.html#done"><span class="name">탈퇴 완료</span><span class="id">COM05022</span><span class="arrow"></span></a></li>
+  </ul>
+</main>
+</body>
+</html>
