@@ -423,13 +423,41 @@ body {
   overflow: hidden;
 }
 
-.done .duck img {
-  position: absolute;
-  height: 431.8%;
-  left: -116.27%;
-  top: -168.66%;
-  width: 333.13%;
-  max-width: none;
+.done .duck svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The duck sinks into the hole, then the ground closes. One shared 2.6s timeline keeps both in step. */
+.done .duck .body,
+.done .duck .hole {
+  animation-duration: 2.6s;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.done .duck .hole { transform-box: fill-box; transform-origin: center; }
+.done .duck.play .body { animation-name: duck-sink; animation-play-state: running; }
+.done .duck.play .hole { animation-name: ground-close; animation-play-state: running; }
+
+@keyframes duck-sink {
+  0%, 10% { transform: translateY(0); animation-timing-function: ease-in-out; }
+  17% { transform: translateY(2.5px); animation-timing-function: ease-in-out; }
+  24%, 30% { transform: translateY(0); animation-timing-function: ease-out; }
+  38% { transform: translateY(-3.5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  64%, 100% { transform: translateY(66px); }
+}
+
+@keyframes ground-close {
+  0%, 66% { transform: scale(1, 1); animation-timing-function: ease-in; }
+  80% { transform: scale(.94, .14); animation-timing-function: ease-in; }
+  93% { transform: scale(0, .14); }
+  100% { transform: scale(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done .duck.play .body,
+  .done .duck.play .hole { animation-name: none; }
 }
 
 .done .group {
@@ -576,7 +604,30 @@ body {
     </div>
     <div class="content">
       <div class="middle">
-        <div class="duck"><img src="assets/withdraw/duck.png" alt="" width="1079" height="1070"></div>
+        <div class="duck" id="duck" aria-hidden="true">
+          <svg viewBox="0 0 99 76" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Visible area for the duck: everything above the hole's middle, plus the inside of the hole. -->
+              <clipPath id="duck-clip">
+                <rect x="-10" y="-30" width="120" height="85.4"/>
+                <ellipse cx="50.3" cy="54.6" rx="43.6" ry="7.4"/>
+              </clipPath>
+            </defs>
+            <ellipse class="hole" cx="50.3" cy="55.4" rx="45.3" ry="9.6" fill="#0b0b0b"/>
+            <g clip-path="url(#duck-clip)">
+              <g class="body">
+                <path fill="#fdf8cf" d="M20.5 140 21 59c.5-7 2.5-13 3.3-19-.8-10 .7-20 6.7-26.5 4-4 9-5.2 15.5-5.3 9.5-.2 17 2.8 22 8.8 4 5.5 5.5 13 7.5 20 2.5 8 5 14 6 21.5L82.5 140Z"/>
+                <g fill="none" stroke="#0b0b0b" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24.3 40c-.8-10 .7-20 6.7-26.5 3.5-3.7 8-4.9 13-5.2"/>
+                  <path d="M48.5 8c8.5 0 15 3 20 9 4 5.5 5.5 13 7.5 20"/>
+                </g>
+                <circle cx="47.2" cy="30.2" r="1.75" fill="#0b0b0b"/>
+                <circle cx="55.2" cy="29.7" r="1.75" fill="#0b0b0b"/>
+                <path fill="#f2b24c" stroke="#0b0b0b" stroke-width="2.9" stroke-linejoin="round" d="M41.5 41.7c0-3 3.5-3.6 7.5-3.3 3-1.8 7-2.5 11-2.100 4.5.3 8.5 1.8 8.3 5.3-.1 3-3.3 4.5-7.3 4.5-4 1.5-9 2.5-14 2.3-4-.3-5.6-3.2-5.5-6.7Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
         <div class="group">
           <div class="title">
             <span class="see">See you again</span>
@@ -612,6 +663,8 @@ body {
   var viaFlow = false;   // notice was reached from the reason step in this page
   var locked = false;    // done was reached through the flow: back must not leave it
 
+  var duck = document.getElementById('duck');
+
   function fromHash() {
     var h = location.hash.replace('#', '');
     return steps[h] ? h : 'reason';
@@ -622,6 +675,12 @@ body {
     Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
     screen.setAttribute('data-step', name);
     theme.setAttribute('content', colors[name]);
+    if (name === 'done') {
+      // Restart the sink animation every time the done step is shown.
+      duck.classList.remove('play');
+      void duck.offsetWidth;
+      duck.classList.add('play');
+    }
   }
 
   function isChecked(el) { return el.getAttribute('aria-checked') === 'true'; }
