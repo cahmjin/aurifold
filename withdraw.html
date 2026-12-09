@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aurifold">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --cream: #f9f7ef;
+  --orange: #ff9100;
+  --brand: #f56900;
+  --ink: #181a1b;
+  --u: 1px;
+  /* Desktop frame is the full 917 design: 52 status bar on top, 24 nav bar at the bottom.
+     On phones the real device draws those, so they collapse to the safe-area insets. */
+  --top: calc(52 * var(--u));
+  --bot: calc(24 * var(--u));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: calc(412 * var(--u));
+  height: calc(917 * var(--u));
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  background: #fff;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: calc(-0.25 * var(--u));
+  color: var(--ink);
+}
+
+.screen[data-step="done"] { background: var(--cream); }
+
+.screen img { display: block; }
+
+:where(.screen) button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Steps ---------- */
+.step {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--top) 0 var(--bot);
+}
+
+.step[hidden] { display: none; }
+
+.bar {
+  flex: none;
+  height: calc(64 * var(--u));
+  box-sizing: border-box;
+  padding: calc(8 * var(--u));
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn {
+  position: relative;
+  flex: none;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  border-radius: calc(10 * var(--u));
+}
+
+.icon-btn img { position: absolute; }
+
+.icon-btn .back {
+  left: calc(15.614 * var(--u));
+  top: calc(15.586 * var(--u));
+  width: calc(19.3857 * var(--u));
+  height: calc(16.8281 * var(--u));
+}
+
+.icon-btn .x {
+  left: calc(15.586 * var(--u));
+  top: calc(15.586 * var(--u));
+  width: calc(16.8284 * var(--u));
+  height: calc(16.8284 * var(--u));
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  text-align: center;
+}
+
+.title-block h1 {
+  margin: 0;
+  width: 100%;
+  font-weight: 700;
+  font-size: calc(28 * var(--u));
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.title-block h1 em { font-style: normal; color: var(--brand); }
+
+.title-block p {
+  margin: 0;
+  width: 100%;
+  font-weight: 400;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #6d7178;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(20 * var(--u));
+  border-radius: calc(999 * var(--u));
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn-primary { background: #333538; color: #fff; transition: opacity 150ms ease; }
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+.btn-outline {
+  background: #fff;
+  border: 1px solid #9b9fa6;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Step: reason ---------- */
+.reason .content { padding-top: calc(40 * var(--u)); }
+
+.reason .main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+  padding: 0 calc(20 * var(--u));
+}
+
+.reason .check { display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
+
+.reason .list { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  padding: calc(4 * var(--u)) 0;
+  text-align: left;
+}
+
+.row .box {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  padding: calc(4 * var(--u));
+}
+
+.row .box i {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #cbcfd2;
+  border-radius: calc(6 * var(--u));
+}
+
+.row[aria-checked="true"] .box i {
+  border: 0;
+  background: var(--orange) url(assets/withdraw/check-box.svg) center / 100% 100% no-repeat;
+}
+
+.row .txt {
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #3c3e44;
+  white-space: nowrap;
+}
+
+.reason textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(120 * var(--u));
+  margin: 0;
+  padding: calc(12 * var(--u)) calc(24 * var(--u)) calc(12 * var(--u)) calc(16 * var(--u));
+  background: #fff;
+  border: 1px solid #cbcfd2;
+  border-radius: calc(8 * var(--u));
+  font: inherit;
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  letter-spacing: inherit;
+  color: #3c3e44;
+  resize: none;
+  outline: none;
+}
+
+.reason textarea::placeholder { color: #9b9fa6; opacity: 1; }
+.reason textarea:focus-visible { border-color: var(--ink); }
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+  padding: calc(20 * var(--u));
+}
+
+.footer .btns { display: flex; gap: calc(8 * var(--u)); }
+
+/* ---------- Step: notice ---------- */
+.notice .content { padding-top: calc(40 * var(--u)); }
+
+.notice .main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+  padding: 0 calc(20 * var(--u));
+}
+
+.notice .con { display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
+
+.notice .del { display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+
+.notice h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.notice ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+}
+
+.notice li {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #3c3e44;
+}
+
+.notice li img { flex: none; width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+
+.sub-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(16 * var(--u));
+  padding: calc(20 * var(--u));
+  background: #fff;
+  border: 1px solid #cbcfd2;
+  border-radius: calc(12 * var(--u));
+}
+
+.sub-card .text { display: flex; flex-direction: column; gap: calc(8 * var(--u)); width: 100%; }
+
+.sub-card .ttl {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1.2;
+  color: #ec4141;
+}
+
+.sub-card .ttl span.ic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.sub-card .ttl img { width: calc(16.666 * var(--u)); height: calc(16.666 * var(--u)); }
+
+.sub-card p {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #6d7178;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(36 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  background: #e6e8eb;
+  border-radius: calc(8 * var(--u));
+  font-weight: 600;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.agree {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  text-align: left;
+}
+
+.agree .box {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  padding: calc(2 * var(--u));
+}
+
+.agree .box i {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #e6e8eb url(assets/withdraw/check-agree.svg) center / 100% 100% no-repeat;
+}
+
+/* Checked look is not in the design: orange disc with the dark check of the reason step. */
+.agree[aria-checked="true"] .box i {
+  background: var(--orange) url(assets/withdraw/check-box.svg) center / calc(24 * var(--u)) calc(24 * var(--u)) no-repeat;
+}
+
+.agree .txt {
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #3c3e44;
+  white-space: nowrap;
+}
+
+/* ---------- Step: done ---------- */
+.done .content { align-items: center; }
+
+.done .bar { justify-content: space-between; }
+
+.done .middle {
+  flex: 1;
+  width: calc(332 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(32 * var(--u));
+}
+
+.done .duck {
+  position: relative;
+  flex: none;
+  width: calc(99 * var(--u));
+  height: calc(76 * var(--u));
+  overflow: hidden;
+}
+
+.done .duck img {
+  position: absolute;
+  height: 431.8%;
+  left: -116.27%;
+  top: -168.66%;
+  width: 333.13%;
+  max-width: none;
+}
+
+.done .group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  width: 100%;
+  text-align: center;
+}
+
+.done .title { display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); }
+
+.done .see {
+  font-weight: 600;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+  color: var(--brand);
+}
+
+.done h1 {
+  margin: 0;
+  font-family: "Montserrat", "Pretendard", sans-serif;
+  font-weight: 800;
+  font-size: calc(48 * var(--u));
+  line-height: normal;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.done .sub { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); }
+
+.done .sub b {
+  width: calc(332 * var(--u));
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.done .sub p {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(16 * var(--u));
+  line-height: 1.5;
+  color: #6d7178;
+  white-space: nowrap;
+}
+
+.done .footer { width: 100%; box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary { transition: none; }
+}
+
+/* Phones: fill the screen and scale every measurement with the width. */
+@media (max-width: 500px) {
+  :root {
+    --u: calc(100vw / 412);
+    --top: env(safe-area-inset-top, 0px);
+    --bot: env(safe-area-inset-bottom, 0px);
+  }
+  body { background: #fff; display: block; min-height: 0; }
+  .screen { width: 100vw; height: 100vh; height: 100dvh; }
+}
+</style>
+</head>
+<body>
+<main class="screen" id="screen" data-step="reason">
+
+  <!-- IST-APS-COM05020 (16493:34835) -->
+  <section class="step reason" id="step-reason" aria-label="탈퇴 사유">
+    <div class="bar">
+      <button class="icon-btn" id="reason-back" type="button" aria-label="뒤로"><img class="back" src="assets/withdraw/back.svg" alt=""></button>
+    </div>
+    <div class="content">
+      <div class="main">
+        <div class="title-block">
+          <h1>왜 떠나시는지<br><em>이유</em>가 있을까요?</h1>
+          <p>개선에 참고할게요. 여러 개 골라도 돼요.</p>
+        </div>
+        <div class="check">
+          <div class="list" role="group" aria-label="떠나는 이유">
+            <button class="row" type="button" role="checkbox" aria-checked="false"><span class="box"><i></i></span><span class="txt">자주 사용하지 않아요</span></button>
+            <button class="row" type="button" role="checkbox" aria-checked="false"><span class="box"><i></i></span><span class="txt">결과물이 마음에 들지 않아요</span></button>
+            <button class="row" type="button" role="checkbox" aria-checked="false"><span class="box"><i></i></span><span class="txt">요금이 부담돼요</span></button>
+            <button class="row" type="button" role="checkbox" aria-checked="false"><span class="box"><i></i></span><span class="txt">앱 오류가 있어요</span></button>
+            <button class="row" type="button" role="checkbox" aria-checked="false"><span class="box"><i></i></span><span class="txt">직접입력</span></button>
+          </div>
+          <textarea id="reason-text" aria-label="의견" placeholder="더 나은 서비스를 제공해 드릴 수 있도록 소중한 의견을 들려주세요"></textarea>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="btns"><button class="btn btn-primary" id="reason-next" type="button" disabled>계속하기</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IST-APS-COM05021 (14539:13709) -->
+  <section class="step notice" id="step-notice" aria-label="유의사항" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="notice-back" type="button" aria-label="뒤로"><img class="back" src="assets/withdraw/back.svg" alt=""></button>
+    </div>
+    <div class="content">
+      <div class="main">
+        <div class="title-block">
+          <h1>떠나기 전에<br><em>유의사항</em>을 확인해 주세요</h1>
+          <p>한번 삭제된 정보는 복구할 수 없어요.</p>
+        </div>
+        <div class="con">
+          <div class="del">
+            <h2>탈퇴하면 삭제돼요</h2>
+            <ul>
+              <li><img src="assets/withdraw/check-list.svg" alt="">계정과 프로필</li>
+              <li><img src="assets/withdraw/check-list.svg" alt="">라이브러리에 저장한 작업물</li>
+              <li><img src="assets/withdraw/check-list.svg" alt="">보유 쿠폰과 남은 이용분</li>
+              <li><img src="assets/withdraw/check-list.svg" alt="">올린 사진(AI 학습 포함)</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <div class="text">
+              <div class="ttl"><span class="ic"><img src="assets/withdraw/info.svg" alt=""></span>유료 구독 중인가요?</div>
+              <p>구독을 먼저 취소해 주세요.<br>탈퇴만으로는 결제가 멈추지 않을 수 있어요.</p>
+            </div>
+            <button class="chip" id="sub-cancel" type="button">구독 취소 바로가기</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <button class="agree" id="agree" type="button" role="checkbox" aria-checked="false"><span class="box"><i></i></span><span class="txt">유의사항을 모두 확인했어요</span></button>
+        <div class="btns">
+          <button class="btn btn-outline" id="stay" type="button">더 머물래요</button>
+          <button class="btn btn-primary" id="leave" type="button" disabled>탈퇴할게요</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IST-APS-COM05022 (14560:29072) -->
+  <section class="step done" id="step-done" aria-label="탈퇴 완료" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="done-close" type="button" aria-label="닫기"><img class="x" src="assets/withdraw/close.svg" alt=""></button>
+    </div>
+    <div class="content">
+      <div class="middle">
+        <div class="duck"><img src="assets/withdraw/duck.png" alt="" width="1079" height="1070"></div>
+        <div class="group">
+          <div class="title">
+            <span class="see">See you again</span>
+            <h1>Good-bye</h1>
+          </div>
+          <div class="sub">
+            <b>그동안 이용해 주셔서 감사해요</b>
+            <p>계정이 안전하게 삭제됐어요.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="btns"><button class="btn btn-primary" id="home" type="button">처음으로</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var screen = document.getElementById('screen');
+  var theme = document.querySelector('meta[name="theme-color"]');
+  var steps = {
+    reason: document.getElementById('step-reason'),
+    notice: document.getElementById('step-notice'),
+    done: document.getElementById('step-done')
+  };
+  var colors = { reason: '#ffffff', notice: '#ffffff', done: '#f9f7ef' };
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.reason .row'));
+  var next = document.getElementById('reason-next');
+  var agree = document.getElementById('agree');
+  var leave = document.getElementById('leave');
+  var step = 'reason';
+  var viaFlow = false;   // notice was reached from the reason step in this page
+  var locked = false;    // done was reached through the flow: back must not leave it
+
+  function fromHash() {
+    var h = location.hash.replace('#', '');
+    return steps[h] ? h : 'reason';
+  }
+
+  function show(name) {
+    step = name;
+    Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
+    screen.setAttribute('data-step', name);
+    theme.setAttribute('content', colors[name]);
+  }
+
+  function isChecked(el) { return el.getAttribute('aria-checked') === 'true'; }
+
+  rows.forEach(function (r) {
+    r.addEventListener('click', function () {
+      r.setAttribute('aria-checked', isChecked(r) ? 'false' : 'true');
+      next.disabled = !rows.some(isChecked);
+    });
+  });
+
+  agree.addEventListener('click', function () {
+    var v = !isChecked(agree);
+    agree.setAttribute('aria-checked', v ? 'true' : 'false');
+    leave.disabled = !v;
+  });
+
+  document.getElementById('reason-back').addEventListener('click', function () {
+    history.length > 1 ? history.back() : location.href = 'account.html';
+  });
+
+  next.addEventListener('click', function () {
+    if (next.disabled) return;
+    viaFlow = true;
+    location.hash = '#notice';
+  });
+
+  document.getElementById('notice-back').addEventListener('click', function () {
+    if (viaFlow) history.back(); else location.hash = '#reason';
+  });
+
+  document.getElementById('sub-cancel').addEventListener('click', function () {
+    // TODO: go to subscription cancel
+  });
+
+  document.getElementById('stay').addEventListener('click', function () {
+    location.href = 'account.html';
+  });
+
+  leave.addEventListener('click', function () {
+    if (leave.disabled) return;
+    locked = true;
+    location.hash = '#done';
+  });
+
+  function toStart() { location.replace('splash.html'); }
+  document.getElementById('done-close').addEventListener('click', toStart);
+  document.getElementById('home').addEventListener('click', toStart);
+
+  window.addEventListener('hashchange', function () {
+    var target = fromHash();
+    if (locked && step === 'done' && target !== 'done') { history.forward(); return; }
+    show(target);
+  });
+
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

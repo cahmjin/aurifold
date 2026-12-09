@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aurifold">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --cream: #f9f7ef;
+  --orange: #ff9100;
+  --ink: #181a1b;
+  --u: 1px;
+  /* Desktop frame is the full 917 design: 52 status bar on top, 24 nav bar at the bottom.
+     On phones the real device draws those, so they collapse to the safe-area insets. */
+  --top: calc(52 * var(--u));
+  --bot: calc(24 * var(--u));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: calc(412 * var(--u));
+  height: calc(917 * var(--u));
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #fff;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: calc(-0.25 * var(--u));
+  color: var(--ink);
+  padding-top: var(--top);
+  padding-bottom: var(--bot);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen::-webkit-scrollbar { display: none; }
+
+:where(.screen) button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.screen a { text-decoration: none; }
+
+.screen img,
+.screen svg {
+  display: block;
+}
+
+/* ---------- Top app bar ---------- */
+.bar {
+  height: calc(64 * var(--u));
+  padding: calc(8 * var(--u));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ibtn {
+  position: relative;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  border-radius: calc(10 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ibtn:active { background: #f2f4f6; }
+
+.ibtn img {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.ibtn.close img {
+  position: absolute;
+  left: calc(15.59 * var(--u));
+  top: calc(15.59 * var(--u));
+  width: calc(16.83 * var(--u));
+  height: calc(16.83 * var(--u));
+}
+
+.tools { position: relative; display: flex; align-items: center; }
+
+.dot {
+  position: absolute;
+  left: calc(82 * var(--u));
+  top: calc(8 * var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: #ec4141;
+}
+
+/* ---------- Profile ---------- */
+.profile {
+  padding: calc(24 * var(--u)) calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.avatar {
+  flex: none;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  border-radius: calc(32 * var(--u));
+  overflow: hidden;
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.members {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(6 * var(--u));
+}
+
+.nameline {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+.nameline b {
+  font-weight: 700;
+  font-size: calc(20 * var(--u));
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Plan badge. Switch the state with data-plan on .screen: free | lite | plus | premium. */
+.pbadge {
+  box-sizing: border-box;
+  height: calc(20 * var(--u));
+  min-width: calc(20 * var(--u));
+  padding: 0 calc(4 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(4 * var(--u));
+  background: #4949d4;
+  color: #fff;
+  font-weight: 600;
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.screen[data-plan="free"] .pbadge { background: #333538; }
+.screen[data-plan="lite"] .pbadge { background: #4949d4; }
+.screen[data-plan="plus"] .pbadge { background: #fc6868; }
+.screen[data-plan="premium"] .pbadge { background: linear-gradient(to right, #a566e1, #fc6767); }
+
+.manage {
+  font-weight: 500;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: #878a92;
+  padding-bottom: 0;
+  border-bottom: calc(1 * var(--u)) solid #878a92;
+}
+
+.manage:active { opacity: 0.6; }
+
+.sub {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16 * var(--u)) calc(20 * var(--u));
+  border: calc(1 * var(--u)) solid var(--ink);
+  border-radius: calc(12 * var(--u));
+  background: #fff;
+}
+
+.sub .text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  white-space: nowrap;
+}
+
+.sub .t1 {
+  font-weight: 400;
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+  letter-spacing: 0;
+  color: #6d7178;
+}
+
+.sub .t2 {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-weight: 600;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.sub .t2 em { font-style: normal; color: #f56900; }
+
+.subbtn {
+  height: calc(36 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: #e6e8eb;
+  font-weight: 600;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.subbtn:active { background: #d9dce0; }
+
+/* ---------- Menu ---------- */
+.menu {
+  padding: calc(24 * var(--u)) calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+
+.group h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: #9b9fa6;
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+}
+
+.item {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(40 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  text-align: left;
+  border-radius: calc(8 * var(--u));
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+  color: #3c3e44;
+}
+
+.item:active { background: #f2f4f6; }
+
+.item img {
+  flex: none;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+/* ---------- Banner ---------- */
+.banner { padding: calc(16 * var(--u)) calc(20 * var(--u)); }
+
+.custom {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(20 * var(--u)) calc(12 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #fff4e0;
+  text-align: left;
+  color: inherit;
+}
+
+.custom:active { background: #ffecc9; }
+
+.custom .t {
+  display: block;
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.custom .s {
+  display: block;
+  margin-top: calc(6 * var(--u));
+  font-weight: 400;
+  font-size: calc(15 * var(--u));
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #6d7178;
+  white-space: nowrap;
+}
+
+/* Figma crops the square source to 81x117 and mirrors it. */
+.custom .duck {
+  position: absolute;
+  left: calc(273 * var(--u));
+  top: calc(4 * var(--u));
+  width: calc(81 * var(--u));
+  height: calc(117 * var(--u));
+  overflow: hidden;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.custom .duck img {
+  position: absolute;
+  left: -31.29%;
+  top: -8.02%;
+  width: 167.35%;
+  height: 116.04%;
+  max-width: none;
+}
+
+.copy {
+  margin: 0;
+  padding: calc(24 * var(--u)) calc(20 * var(--u));
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #9b9fa6;
+  white-space: nowrap;
+}
+
+/* Phones: fill the screen and scale every measurement with the width. */
+@media (max-width: 500px) {
+  :root {
+    --u: calc(100vw / 412);
+    --top: env(safe-area-inset-top, 0px);
+    --bot: env(safe-area-inset-bottom, 0px);
+  }
+  body { background: #fff; display: block; min-height: 0; }
+  .screen { width: 100vw; height: 100vh; height: 100dvh; }
+}
+</style>
+</head>
+<body>
+<main class="screen" id="screen" data-plan="lite">
+  <div class="bar">
+    <button class="ibtn close" id="close" type="button" aria-label="닫기"><img src="assets/menu/close.svg" alt=""></button>
+    <div class="tools">
+      <button class="ibtn" id="settings" type="button" aria-label="설정"><img src="assets/menu/settings.svg" alt=""></button>
+      <button class="ibtn" id="alerts" type="button" aria-label="알림"><img src="assets/menu/bell.svg" alt=""></button>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <section class="profile">
+    <div class="account">
+      <div class="avatar"><img src="assets/menu/avatar.png" alt=""></div>
+      <div class="members">
+        <div class="nameline">
+          <b>바다마녀1234</b>
+          <span class="pbadge" id="pbadge">Lite</span>
+        </div>
+        <a class="manage" id="manage" href="account.html">계정관리</a>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="text">
+        <span class="t1"><span id="planname">Lite</span> 이용중</span>
+        <span class="t2"><span>무료체험 종료</span><em>D-3</em></span>
+      </div>
+      <button class="subbtn" id="subscription" type="button">구독관리</button>
+    </div>
+  </section>
+
+  <nav class="menu">
+    <div class="group">
+      <h2>혜택 정보</h2>
+      <div class="list">
+        <button class="item" id="mn-event" type="button"><img src="assets/menu/icon-event.svg" alt="">진행중인 이벤트</button>
+        <button class="item" id="mn-coupon" type="button"><img src="assets/menu/icon-coupon.svg" alt="">쿠폰함</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>고객지원</h2>
+      <div class="list">
+        <button class="item" id="mn-notice" type="button"><img src="assets/menu/icon-notice.svg" alt="">공지사항</button>
+        <button class="item" id="mn-faq" type="button"><img src="assets/menu/icon-faq.svg" alt="">자주 묻는 질문</button>
+        <button class="item" id="mn-inquiry" type="button"><img src="assets/menu/icon-inquiry.svg" alt="">1:1 문의</button>
+        <button class="item" id="mn-history" type="button"><img src="assets/menu/icon-history.svg" alt="">내 문의 내역</button>
+        <button class="item" id="mn-guide" type="button"><img src="assets/menu/icon-guide.svg" alt="">쉬운 가이드</button>
+        <button class="item" id="mn-terms" type="button"><img src="assets/menu/icon-terms.svg" alt="">약관 및 정책</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner">
+    <button class="custom" id="custom" type="button">
+      <span class="t">Custom</span>
+      <span class="s">디자이너에게 의뢰하는 맞춤 제작으로, <br>별도 안내를 통해 진행됩니다</span>
+      <span class="duck"><img src="assets/menu/duck.png" alt=""></span>
+    </button>
+  </div>
+
+  <p class="copy">Ⓒ 2026. Insplanet All rights reserved.</p>
+</main>
+<script>
+(function () {
+  var screen = document.getElementById('screen');
+  var names = { free: 'Free', lite: 'Lite', plus: 'Plus', premium: 'Premium' };
+
+  // Keep the badge and the subscription label in step with data-plan.
+  var name = names[screen.getAttribute('data-plan')] || 'Lite';
+  document.getElementById('pbadge').textContent = name;
+  document.getElementById('planname').textContent = name;
+
+  document.getElementById('close').addEventListener('click', function () {
+    history.length > 1 ? history.back() : location.href = 'login.html';
+  });
+
+  [
+    ['settings', 'settings'],
+    ['alerts', 'notifications'],
+    ['subscription', 'subscription management'],
+    ['mn-event', 'ongoing events'],
+    ['mn-coupon', 'coupons'],
+    ['mn-notice', 'notices'],
+    ['mn-faq', 'FAQ'],
+    ['mn-inquiry', '1:1 inquiry'],
+    ['mn-history', 'my inquiries'],
+    ['mn-guide', 'easy guide'],
+    ['mn-terms', 'terms and policies'],
+    ['custom', 'custom request']
+  ].forEach(function (pair) {
+    document.getElementById(pair[0]).addEventListener('click', function () {
+      // TODO: handle this row (pair[1])
+    });
+  });
+})();
+</script>
+</body>
+</html>

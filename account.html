@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aurifold">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --cream: #f9f7ef;
+  --orange: #ff9100;
+  --ink: #181a1b;
+  --u: 1px;
+  /* Desktop frame is the full 917 design: 52 status bar on top, 24 nav bar at the bottom.
+     On phones the real device draws those, so they collapse to the safe-area insets. */
+  --top: calc(52 * var(--u));
+  --bot: calc(24 * var(--u));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: calc(412 * var(--u));
+  height: calc(917 * var(--u));
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* never scrollable, so off-screen sheets cannot shift the base */
+  background: #fff;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: calc(-0.25 * var(--u));
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen img { display: block; }
+
+:where(.screen) button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- Base screen ---------- */
+.base {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: var(--top);
+  padding-bottom: var(--bot);
+}
+
+.bar {
+  flex: none;
+  height: calc(64 * var(--u));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  padding: calc(8 * var(--u)) calc(20 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+}
+
+.back {
+  position: relative;
+  flex: none;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  border-radius: calc(10 * var(--u));
+}
+
+.back img {
+  position: absolute;
+  left: calc(14.61 * var(--u));
+  top: calc(15.59 * var(--u));
+  width: calc(19.3857 * var(--u));
+  height: calc(16.8281 * var(--u));
+}
+
+.bar h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(20 * var(--u));
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+  overflow-y: auto;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(32 * var(--u));
+  padding-top: calc(12 * var(--u));
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  width: 100%;
+}
+
+.avatar {
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+  border-radius: calc(32 * var(--u));
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile .change {
+  font-weight: 500;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: #878a92;
+  white-space: nowrap;
+}
+
+.item { border-bottom: 1px solid #e6e8eb; }
+.item:last-child { border-bottom: 0; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(80 * var(--u));
+  padding: calc(8 * var(--u)) 0;
+  text-align: left;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  justify-content: center;
+}
+
+.cap {
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #9b9fa6;
+  white-space: nowrap;
+}
+
+.val {
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1.35;
+  color: #3c3e44;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trail {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.trail .pad { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+
+.trail .chev {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trail .chev img { width: calc(7 * var(--u)); height: calc(11.4709 * var(--u)); }
+
+.trail .sns { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+
+/* Switch */
+.switch {
+  flex: none;
+  position: relative;
+  width: calc(52 * var(--u));
+  height: calc(32 * var(--u));
+  border-radius: 999px;
+  background: #cbcfd2;
+  transition: background-color 150ms ease;
+}
+
+.switch[aria-checked="true"] { background: #333538; }
+
+.switch i {
+  position: absolute;
+  left: calc(4 * var(--u));
+  top: calc(4 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.2);
+  transition: transform 150ms ease;
+}
+
+.switch[aria-checked="true"] i { transform: translateX(calc(20 * var(--u))); }
+
+/* Logout / withdraw links */
+.links {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+}
+
+.links button {
+  padding: calc(8 * var(--u)) calc(4 * var(--u));
+  margin: calc(-8 * var(--u)) calc(-4 * var(--u));
+  font-weight: 500;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: #878a92;
+  white-space: nowrap;
+}
+
+.links .vr {
+  width: 1px;
+  height: calc(15 * var(--u));
+  background: #e6e8eb;
+}
+
+/* ---------- Dim + sheet + dialog ---------- */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 26, 27, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+.dim.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 250ms ease;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  padding-bottom: var(--bot);
+  background: #fff;
+  border-radius: calc(24 * var(--u)) calc(24 * var(--u)) 0 0;
+  box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.03),
+              0 calc(8 * var(--u)) calc(24 * var(--u)) calc(-2 * var(--u)) rgba(0, 0, 0, 0.06);
+  transform: translateY(calc(100% + calc(40 * var(--u))));
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 300ms;
+}
+
+.sheet.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Little feather tuft peeking over the top-right of the sheet. */
+.tuft {
+  position: absolute;
+  left: calc(322 * var(--u));
+  top: calc(-17 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(20 * var(--u));
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.handle {
+  display: flex;
+  justify-content: center;
+  padding: calc(16 * var(--u)) 0 calc(12 * var(--u));
+}
+
+.handle i {
+  width: calc(32 * var(--u));
+  height: calc(4 * var(--u));
+  border-radius: 100px;
+  background: #9b9fa6;
+}
+
+.sheet-body {
+  padding: calc(12 * var(--u)) 0 0;
+}
+
+.sheet-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  padding: 0 calc(20 * var(--u)) calc(16 * var(--u));
+}
+
+.sheet-title {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-title h2 {
+  margin: 0;
+  height: calc(30 * var(--u));
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sheet-close {
+  position: relative;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  border-radius: calc(10 * var(--u));
+}
+
+.sheet-close img {
+  position: absolute;
+  left: calc(15.59 * var(--u));
+  top: calc(15.59 * var(--u));
+  width: calc(16.8284 * var(--u));
+  height: calc(16.8284 * var(--u));
+}
+
+.choices {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+}
+
+.choices button {
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+  border-radius: calc(32 * var(--u));
+  overflow: hidden;
+}
+
+.choices img { width: 100%; height: 100%; object-fit: cover; }
+
+.cta { padding: calc(20 * var(--u)); }
+
+.cta button {
+  display: block;
+  width: 100%;
+  height: calc(56 * var(--u));
+  border-radius: 999px;
+  background: #333538;
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+}
+
+/* Dialog */
+.dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: calc(320 * var(--u));
+  min-height: calc(200 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(24, 26, 27, 0.04);
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.03),
+              0 calc(8 * var(--u)) calc(24 * var(--u)) calc(-2 * var(--u)) rgba(0, 0, 0, 0.06);
+  transform: translate(-50%, -50%) scale(0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 200ms ease, opacity 200ms ease, visibility 0s linear 200ms;
+}
+
+.dialog.open {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.dialog .body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(32 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u));
+  text-align: center;
+}
+
+.dialog h2 {
+  margin: 0;
+  min-height: calc(32 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dialog p {
+  margin: 0;
+  min-height: calc(24 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  font-size: calc(15 * var(--u));
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #3c3e44;
+}
+
+.dialog .foot {
+  display: flex;
+  gap: calc(8 * var(--u));
+  padding: calc(16 * var(--u));
+}
+
+.dialog .foot button {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: calc(48 * var(--u));
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+}
+
+.dialog .cancel { background: #fff; border: 1px solid #9b9fa6; color: var(--ink); }
+.dialog .confirm { background: #333538; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dim, .dim.on, .sheet, .sheet.open, .dialog, .dialog.open, .switch, .switch i { transition: none; }
+}
+
+/* Phones: fill the screen and scale every measurement with the width. */
+@media (max-width: 500px) {
+  :root {
+    --u: calc(100vw / 412);
+    --top: env(safe-area-inset-top, 0px);
+    --bot: env(safe-area-inset-bottom, 0px);
+  }
+  body { background: #fff; display: block; min-height: 0; }
+  .screen { width: 100vw; height: 100vh; height: 100dvh; }
+}
+</style>
+</head>
+<body>
+<main class="screen" id="screen">
+  <div class="base" id="base">
+    <div class="bar">
+      <button class="back" id="back" type="button" aria-label="뒤로"><img src="assets/account/back.svg" alt="" width="19.3857" height="16.8281"></button>
+      <h1>계정관리</h1>
+    </div>
+
+    <div class="content">
+      <div class="main">
+        <button class="profile" id="profile" type="button" aria-haspopup="dialog">
+          <span class="avatar"><img id="avatar" src="assets/account/avatar-1.png" alt="" width="80" height="80"></span>
+          <span class="change">프로필 변경</span>
+        </button>
+
+        <div class="list">
+          <div class="item">
+            <div class="row">
+              <div class="label"><span class="cap">아이디(이메일)</span><span class="val">smaffi@naver.com</span></div>
+              <div class="trail"><span class="pad"></span></div>
+            </div>
+          </div>
+          <div class="item">
+            <button class="row" id="nickname-row" type="button">
+              <span class="label"><span class="cap">닉네임</span><span class="val" id="nickname">바다마녀1234</span></span>
+              <span class="trail"><span class="chev"><img src="assets/account/chevron.svg" alt="" width="7" height="11.4709"></span></span>
+            </button>
+          </div>
+          <div class="item">
+            <button class="row" id="name-row" type="button">
+              <span class="label"><span class="cap">이름</span><span class="val">홍길동</span></span>
+              <span class="trail"><span class="chev"><img src="assets/account/chevron.svg" alt="" width="7" height="11.4709"></span></span>
+            </button>
+          </div>
+          <div class="item">
+            <button class="row" id="sns-row" type="button">
+              <span class="label"><span class="cap">연결계정</span><span class="val">네이버</span></span>
+              <span class="trail"><img class="sns" src="assets/account/naver.svg" alt="" width="24" height="24"><span class="chev"><img src="assets/account/chevron.svg" alt="" width="7" height="11.4709"></span></span>
+            </button>
+          </div>
+          <div class="item">
+            <div class="row">
+              <div class="label"><span class="cap" id="wm-cap">워터마크 표시</span><span class="val">AI 표시 설정</span></div>
+              <div class="trail"><button class="switch" id="watermark" type="button" role="switch" aria-checked="true" aria-labelledby="wm-cap"><i></i></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="links">
+        <button id="logout" type="button" aria-haspopup="dialog">로그아웃</button>
+        <span class="vr"></span>
+        <button id="withdraw" type="button">회원탈퇴</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dim" id="dim"></div>
+
+  <!-- COM05011 profile image sheet -->
+  <section class="sheet" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="t-profile" inert>
+    <img class="tuft" src="assets/account/tuft.svg" alt="" width="34" height="20">
+    <div class="handle"><i></i></div>
+    <div class="sheet-body">
+      <div class="sheet-inner">
+        <div class="sheet-title">
+          <h2 id="t-profile">프로필 이미지</h2>
+          <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기"><img src="assets/account/close.svg" alt="" width="16.8284" height="16.8284"></button>
+        </div>
+        <div class="choices" id="choices">
+          <button type="button" data-src="assets/account/avatar-1.png" aria-label="프로필 이미지 1"><img src="assets/account/avatar-1.png" alt=""></button>
+          <button type="button" data-src="assets/account/avatar-2.png" aria-label="프로필 이미지 2"><img src="assets/account/avatar-2.png" alt=""></button>
+          <button type="button" data-src="assets/account/avatar-3.png" aria-label="프로필 이미지 3"><img src="assets/account/avatar-3.png" alt=""></button>
+          <button type="button" data-src="assets/account/avatar-4.png" aria-label="프로필 이미지 4"><img src="assets/account/avatar-4.png" alt=""></button>
+          <button type="button" data-src="assets/account/avatar-5.png" aria-label="프로필 이미지 5"><img src="assets/account/avatar-5.png" alt=""></button>
+          <button type="button" data-src="assets/account/avatar-6.png" aria-label="프로필 이미지 6"><img src="assets/account/avatar-6.png" alt=""></button>
+        </div>
+      </div>
+      <div class="cta"><button id="gallery" type="button">내 사진첩에서 선택</button></div>
+    </div>
+  </section>
+
+  <!-- COM05012 logout dialog -->
+  <section class="dialog" id="dialog-logout" role="alertdialog" aria-modal="true" aria-labelledby="t-logout" aria-describedby="d-logout" inert>
+    <div class="body">
+      <h2 id="t-logout">로그아웃할까요?</h2>
+      <p id="d-logout">다시 로그인하면 이어서 이용할 수 있어요.</p>
+    </div>
+    <div class="foot">
+      <button class="cancel" id="logout-cancel" type="button">취소</button>
+      <button class="confirm" id="logout-ok" type="button">확인</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var dim = document.getElementById('dim');
+  var base = document.getElementById('base');
+  var layers = {
+    profile: document.getElementById('sheet-profile'),
+    logout: document.getElementById('dialog-logout')
+  };
+  var current = null;
+  var opener = null;
+
+  function show(name, from) {
+    var prev = current;
+    current = name;
+    Object.keys(layers).forEach(function (k) {
+      var on = k === name;
+      layers[k].classList.toggle('open', on);
+      if (on) layers[k].removeAttribute('inert'); else layers[k].setAttribute('inert', '');
+    });
+    dim.classList.toggle('on', !!name);
+    if (name) base.setAttribute('inert', ''); else base.removeAttribute('inert');
+    if (name) {
+      opener = from || null;
+      var first = layers[name].querySelector('button');
+      if (first) first.focus({ preventScroll: true });
+    } else if (prev && opener) {
+      opener.focus({ preventScroll: true });
+    }
+  }
+
+  // Nickname saved by nickname.html
+  try {
+    var saved = sessionStorage.getItem('aurifold.nickname');
+    if (saved) document.getElementById('nickname').textContent = saved;
+  } catch (e) {}
+
+  document.getElementById('back').addEventListener('click', function () {
+    history.length > 1 ? history.back() : location.href = 'menu.html';
+  });
+
+  var profileBtn = document.getElementById('profile');
+  profileBtn.addEventListener('click', function () { show('profile', profileBtn); });
+  document.getElementById('sheet-close').addEventListener('click', function () { show(null); });
+  document.getElementById('gallery').addEventListener('click', function () {
+    // TODO: pick from photo library
+  });
+
+  var avatar = document.getElementById('avatar');
+  Array.prototype.forEach.call(document.querySelectorAll('#choices button'), function (b) {
+    b.addEventListener('click', function () {
+      avatar.src = b.dataset.src;
+      show(null);
+    });
+  });
+
+  document.getElementById('nickname-row').addEventListener('click', function () {
+    location.href = 'nickname.html';
+  });
+  document.getElementById('name-row').addEventListener('click', function () {
+    // TODO: change name
+  });
+  document.getElementById('sns-row').addEventListener('click', function () {
+    // TODO: connected accounts
+  });
+
+  var wm = document.getElementById('watermark');
+  wm.addEventListener('click', function () {
+    wm.setAttribute('aria-checked', wm.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+  });
+
+  var logoutBtn = document.getElementById('logout');
+  logoutBtn.addEventListener('click', function () { show('logout', logoutBtn); });
+  document.getElementById('logout-cancel').addEventListener('click', function () { show(null); });
+  document.getElementById('logout-ok').addEventListener('click', function () { location.href = 'login.html'; });
+  document.getElementById('withdraw').addEventListener('click', function () { location.href = 'withdraw.html'; });
+
+  dim.addEventListener('click', function () { if (current) show(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) show(null); });
+
+  // account.html#profile shows the profile-image sheet, #logout the logout dialog (matches the design frames).
+  if (location.hash === '#profile') show('profile');
+  else if (location.hash === '#logout') show('logout');
+})();
+</script>
+</body>
+</html>

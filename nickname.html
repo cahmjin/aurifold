@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aurifold">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>Aurifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --cream: #f9f7ef;
+  --orange: #ff9100;
+  --ink: #181a1b;
+  --u: 1px;
+  /* Desktop frame is the full 917 design: 52 status bar on top, 24 nav bar at the bottom.
+     On phones the real device draws those, so they collapse to the safe-area insets. */
+  --top: calc(52 * var(--u));
+  --bot: calc(24 * var(--u));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e7e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: calc(412 * var(--u));
+  height: calc(917 * var(--u));
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: var(--top);
+  padding-bottom: var(--bot);
+  background: #fff;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: calc(-0.25 * var(--u));
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen img { display: block; }
+
+:where(.screen) button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.bar {
+  flex: none;
+  height: calc(64 * var(--u));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: calc(8 * var(--u)) 0 calc(8 * var(--u)) calc(8 * var(--u));
+}
+
+.back {
+  position: relative;
+  flex: none;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  border-radius: calc(10 * var(--u));
+}
+
+.back img {
+  position: absolute;
+  left: calc(14.61 * var(--u));
+  top: calc(15.59 * var(--u));
+  width: calc(19.3857 * var(--u));
+  height: calc(16.8281 * var(--u));
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  box-sizing: border-box;
+  padding: calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+}
+
+.fields {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(56 * var(--u));
+}
+
+h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(28 * var(--u));
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+}
+
+.field label {
+  height: calc(16 * var(--u));
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: calc(15 * var(--u));
+  line-height: 1;
+  color: #6d7178;
+}
+
+.input {
+  box-sizing: border-box;
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  padding: 0 calc(8 * var(--u)) 0 calc(20 * var(--u));
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: calc(8 * var(--u));
+}
+
+.input input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 calc(8 * var(--u)) 0 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  font-size: max(16px, calc(18 * var(--u))); /* >= 16px so iOS does not zoom on focus */
+  line-height: 1;
+  letter-spacing: inherit;
+  color: #3c3e44;
+  caret-color: var(--ink);
+}
+
+.clear {
+  flex: none;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.clear[hidden] { display: flex; visibility: hidden; }
+
+.clear img { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+
+.confirm {
+  flex: none;
+  height: calc(56 * var(--u));
+  width: 100%;
+  border-radius: calc(10 * var(--u));
+  background: #333538;
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+}
+
+.confirm:disabled { opacity: 0.4; cursor: default; }
+
+/* Phones: fill the screen and scale every measurement with the width. */
+@media (max-width: 500px) {
+  :root {
+    --u: calc(100vw / 412);
+    --top: env(safe-area-inset-top, 0px);
+    --bot: env(safe-area-inset-bottom, 0px);
+  }
+  body { background: #fff; display: block; min-height: 0; overflow: hidden; }
+  /* Tracks the visual viewport (script below) so the confirm button rides above the real keyboard. */
+  .screen {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    height: var(--vvh, 100dvh);
+    transform: translateY(var(--vvt, 0px));
+  }
+  /* The keyboard covers the home-indicator area, so no bottom inset while it is open. */
+  .screen.kb { --bot: 0px; }
+}
+</style>
+</head>
+<body>
+<main class="screen" id="screen">
+  <div class="bar">
+    <button class="back" id="back" type="button" aria-label="뒤로"><img src="assets/account/back.svg" alt="" width="19.3857" height="16.8281"></button>
+  </div>
+
+  <form class="content" id="form" autocomplete="off">
+    <div class="fields">
+      <h1>닉네임을<br>입력해 주세요</h1>
+      <div class="field">
+        <label for="nick">닉네임</label>
+        <div class="input">
+          <input id="nick" name="nickname" type="text" value="바다마녀1234" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="clear" id="clear" type="button" aria-label="지우기"><img src="assets/account/clear.svg" alt="" width="20" height="20"></button>
+        </div>
+      </div>
+    </div>
+    <button class="confirm" id="confirm" type="submit">확인</button>
+  </form>
+</main>
+<script>
+(function () {
+  var screen = document.getElementById('screen');
+  var form = document.getElementById('form');
+  var input = document.getElementById('nick');
+  var clear = document.getElementById('clear');
+  var confirm = document.getElementById('confirm');
+
+  try {
+    var saved = sessionStorage.getItem('aurifold.nickname');
+    if (saved) input.value = saved;
+  } catch (e) {}
+
+  function sync() {
+    var empty = input.value.trim() === '';
+    confirm.disabled = empty;
+    clear.hidden = input.value === '';
+  }
+
+  input.addEventListener('input', sync);
+  clear.addEventListener('click', function () {
+    input.value = '';
+    sync();
+    input.focus();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) return;
+    try { sessionStorage.setItem('aurifold.nickname', v); } catch (err) {}
+    location.href = 'account.html';
+  });
+
+  document.getElementById('back').addEventListener('click', function () {
+    history.length > 1 ? history.back() : location.href = 'account.html';
+  });
+
+  // Keep the frame on the visible area so the confirm button sits above the on-screen keyboard.
+  var vv = window.visualViewport;
+  if (vv) {
+    var fit = function () {
+      screen.style.setProperty('--vvh', vv.height + 'px');
+      screen.style.setProperty('--vvt', vv.offsetTop + 'px');
+      screen.classList.toggle('kb', window.innerHeight - vv.height > 120);
+    };
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    fit();
+  }
+
+  sync();
+  input.focus({ preventScroll: true });
+  var n = input.value.length;
+  input.setSelectionRange(n, n);
+})();
+</script>
+</body>
+</html>
